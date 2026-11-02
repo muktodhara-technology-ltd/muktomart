@@ -1,4 +1,4 @@
-/** Serving cloche mark. Takes its colour from `currentColor`. */
+/** Shopping-bag mark. Takes its colour from `currentColor`. */
 export function BrandMark({ className = "h-9 w-auto" }) {
   return (
     <svg
@@ -8,52 +8,48 @@ export function BrandMark({ className = "h-9 w-auto" }) {
       className={className}
       aria-hidden
     >
-      <circle cx="24" cy="7.5" r="3.5" />
-      <rect x="22.5" y="9" width="3" height="4" rx="1" />
-      <path d="M6 30a18 18 0 0 1 36 0Z" />
+      <path d="M9 13h30l-2.4 22.2A3 3 0 0 1 33.6 38H14.4a3 3 0 0 1-3-2.8Z" />
       <path
-        d="M12.5 25a12 12 0 0 1 7-9"
+        d="M17 16v-5a7 7 0 0 1 14 0v5"
         fill="none"
-        stroke="#fff"
-        strokeOpacity="0.45"
-        strokeWidth="2.2"
+        stroke="currentColor"
+        strokeWidth="3"
         strokeLinecap="round"
       />
-      <rect x="2" y="32" width="44" height="4.5" rx="2.25" />
+      <path
+        d="M18 22a6 6 0 0 0 12 0"
+        fill="none"
+        stroke="#fff"
+        strokeOpacity="0.55"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
 
-/** Full logo: cloche mark + "ERP17" wordmark + "Restaurant" tagline. */
+/** Wordmark: "Mukto" + orange "Mart" over a small "muktomart.com" tagline. */
 export function BrandLogo({
-  markClassName = "h-9 w-auto",
   nameClassName = "text-[1.6rem]",
   taglineClassName = "text-[10px] text-white/60",
   showTagline = true,
-  // "light" for dark backgrounds (saffron), "dark" for white backgrounds (red)
+  // "light" for dark backgrounds, "dark" for white backgrounds
   tone = "light",
   className = "",
 }) {
-  const color = tone === "dark" ? "text-[var(--primary)]" : "text-[var(--secondary)]";
+  const color = tone === "dark" ? "text-[var(--ink)]" : "text-white";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <BrandMark
-        className={`shrink-0 ${color} ${markClassName}`}
-      />
-      <span className="leading-none">
-        <span
-          className={`block font-[family-name:var(--font-display)] font-bold tracking-[0.12em] lining-nums ${color} ${nameClassName}`}
-        >
-          ERP17
-        </span>
-        {showTagline ? (
-          <span
-            className={`mt-1 block font-semibold uppercase tracking-[0.42em] ${taglineClassName}`}
-          >
-            Restaurant
-          </span>
-        ) : null}
+    <span className={`inline-flex flex-col leading-none ${className}`}>
+      <span
+        className={`block font-[family-name:var(--font-display)] font-extrabold lining-nums ${color} ${nameClassName}`}
+      >
+        Mukto<span className="text-[var(--primary)]">Mart</span>
       </span>
+      {showTagline ? (
+        <span className={`mt-1 block font-medium tracking-[0.04em] ${taglineClassName}`}>
+          muktomart.com
+        </span>
+      ) : null}
     </span>
   );
 }

@@ -2,28 +2,31 @@
 
 import { usePathname, useSearchParams } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { useStore } from "@/contexts/store-context";
 import {
   buildShopEditHref,
-  getShopEdit,
   parseCollectionEditSlugFromPathname,
 } from "@/data/shop-edits";
 
 export function ProductShopIntro() {
+  const { categories, getShopEdit, settings } = useStore();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const pathSlug = parseCollectionEditSlugFromPathname(pathname);
   const querySlug = searchParams.get("edit")?.trim() ?? "";
   const editSlug = pathSlug || querySlug;
   const edit = getShopEdit(editSlug);
+  const sub = categories.find((c) => c.id === edit?.category)
+    ?.subcategories?.find((s) => s.id === searchParams.get("sub"));
 
   if (edit) {
     return (
       <div className="text-center">
         <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
-          From our kitchen
+          {settings.storeName}
         </p>
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl tracking-tight text-stone-900 sm:text-4xl">
-          {edit.label}
+          {sub ? sub.title : edit.label}
         </h1>
         <div className="mt-5 flex justify-center">
           <Breadcrumbs
@@ -33,8 +36,9 @@ export function ProductShopIntro() {
               {
                 href: buildShopEditHref(editSlug),
                 label: edit.label,
-                current: true,
+                current: !sub,
               },
+              ...(sub ? [{ href: "#", label: sub.title, current: true }] : []),
             ]}
           />
         </div>
@@ -45,16 +49,16 @@ export function ProductShopIntro() {
   return (
     <div className="text-center">
       <p className="text-xs font-medium uppercase tracking-[0.2em] text-stone-500">
-        From our kitchen
+        {settings.storeName}
       </p>
       <h1 className="mt-3 font-[family-name:var(--font-display)] text-3xl tracking-tight text-stone-900 sm:text-4xl">
-        Our Menu
+        Shop
       </h1>
       <div className="mt-5 flex justify-center">
         <Breadcrumbs
           items={[
             { href: "/", label: "Home" },
-            { href: "/shop", label: "Menu", current: true },
+            { href: "/shop", label: "Shop", current: true },
           ]}
         />
       </div>

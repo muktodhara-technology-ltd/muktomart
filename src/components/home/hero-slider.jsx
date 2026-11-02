@@ -6,32 +6,9 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu";
 import { Container } from "@/components/layout/container";
+import { useStore } from "@/contexts/store-context";
 
 const AUTO_MS = 6000;
-
-const SLIDES = [
-  {
-    id: "flavours",
-    title: "Real Chittagong flavours, *made fresh* every day",
-    text: "Slow-cooked kacchi, charcoal kebabs and warm desserts from our Halishahar kitchen.",
-    image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=85",
-  },
-  {
-    id: "delivery",
-    title: "Hot food from our kitchen *to your door*",
-    text: "Order online and get it delivered across Chittagong — usually in 30–45 minutes in Halishahar.",
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1920&q=85",
-  },
-  {
-    id: "together",
-    title: "A table for family, friends & *good food*",
-    text: "A cozy dining room with a family area — book your table in seconds.",
-    image:
-      "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=85",
-  },
-];
 
 /** Splits a title into words; words inside *...* are highlighted. */
 function titleWords(title) {
@@ -72,18 +49,20 @@ const arrowClass =
   "h-9 w-9 items-center justify-center rounded-full border border-white/50 text-white transition-colors hover:bg-white hover:text-stone-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:h-12 sm:w-12 bg-black/20 sm:bg-transparent";
 
 export function HeroSlider() {
+  const { slides: SLIDES } = useStore();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (paused) return undefined;
+    if (paused || SLIDES.length < 2) return undefined;
     const id = setInterval(() => {
       setIndex((i) => (i + 1) % SLIDES.length);
     }, AUTO_MS);
     return () => clearInterval(id);
-  }, [paused, index]);
+  }, [paused, index, SLIDES.length]);
 
   const slide = SLIDES[index];
+  if (!slide) return null;
   const prev = () => setIndex((i) => (i - 1 + SLIDES.length) % SLIDES.length);
   const next = () => setIndex((i) => (i + 1) % SLIDES.length);
 
@@ -161,13 +140,13 @@ export function HeroSlider() {
                 href="/shop"
                 className="inline-flex items-center rounded-full bg-[var(--primary)] px-6 py-2.5 text-sm font-semibold text-white sm:px-8 sm:py-3.5 sm:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Explore menu
+                Shop now
               </Link>
               <Link
                 href="/contact"
                 className="inline-flex items-center rounded-full border border-white/80 bg-black/10 px-6 py-2.5 text-sm font-semibold text-white backdrop-blur-sm sm:px-8 sm:py-3.5 sm:text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                Book a table
+                Contact us
               </Link>
             </motion.div>
           </motion.div>

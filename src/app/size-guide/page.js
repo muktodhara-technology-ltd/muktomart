@@ -1,24 +1,41 @@
-import { Container } from "@/components/layout/container";
+import { InfoPage, InfoSection } from "@/components/layout/info-page";
 
-export default function SizeGuidePage() {
+export const metadata = {
+  title: "Variant Guide",
+  description:
+    "How to choose capacity, power and colour for Mukto Mart accessories.",
+};
+
+export default function VariantGuidePage() {
   return (
-    <section className="w-full py-8 sm:py-12 lg:py-20">
-      <Container>
-        <div className="max-w-3xl mx-auto text-center mb-8">
-          <h1 className="font-[family-name:var(--font-display)] text-3xl sm:text-4xl font-semibold tracking-tight text-stone-900">
-            Size Guide
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-stone-600">
-            Portions on the menu: S is a single plate, M is a regular serving, L and XL are for sharing.
-          </p>
-        </div>
-        <img
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
-          alt="ERP17 Restaurant dining table"
-          className="block h-auto w-full rounded-md"
-        />
-      </Container>
-    </section>
+    <InfoPage
+      title="Variant Guide"
+      intro="Most accessories come in a capacity or model option plus a colour. Here is how to pick."
+    >
+      <InfoSection title="Common variant types">
+        <ul className="list-disc space-y-1.5 pl-5">
+          <li>
+            <strong>Capacity:</strong> power banks (10,000 / 20,000mAh), SSDs
+            (512GB / 1TB), air fryers (4.5L / 6L).
+          </li>
+          <li>
+            <strong>Power or model:</strong> GaN chargers (65W / 100W), routers
+            (AC1200 / AX1800), cameras (2K / 4K), mini UPS (9V / 12V).
+          </li>
+          <li>
+            <strong>Colour:</strong> black, white or silver, as shown on each
+            product.
+          </li>
+        </ul>
+      </InfoSection>
+
+      <InfoSection title="Not sure which one fits?">
+        <p>
+          Check the voltage on your router adapter before picking a mini UPS,
+          and the wattage your laptop needs before picking a charger. If in
+          doubt, call the hotline and we will help you choose.
+        </p>
+      </InfoSection>
+    </InfoPage>
   );
 }
-

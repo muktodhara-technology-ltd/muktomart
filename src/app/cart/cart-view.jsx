@@ -22,10 +22,10 @@ export function CartView() {
     return (
       <div className="rounded-xl border border-dashed border-stone-300 bg-stone-50 px-6 py-16 text-center">
         <p className="font-[family-name:var(--font-display)] text-2xl text-stone-900">
-          Your bag is empty
+          Your cart is empty
         </p>
         <p className="mt-2 text-sm text-stone-600">
-          Browse the menu and add a plate to your order.
+          Browse the shop and add accessories to your cart.
         </p>
         <Link
           href="/shop"

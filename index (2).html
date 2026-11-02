@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মুক্তমার্ট — ইলেকট্রনিক্স, আইটি ও কিচেন অনলাইন শপ</title>
+<meta name="description" content="অফিস, বাসা আর রান্নাঘরের দরকারি ডিভাইস — আসল পণ্য, লিখিত ওয়ারেন্টি, সারা দেশে ক্যাশ অন ডেলিভারি।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@500;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --ink:#14212B; --ink-2:#24333F; --ground:#F5F6F3; --surface:#FFFFFF; --line:#DDE2DC; --line-2:#C9D0C8;
+  --muted:#5B6670; --accent:#C2410C; --accent-dark:#9A3412; --accent-soft:#FFF1E8;
+  --teal:#0F6E68; --teal-dark:#0F5F59; --teal-soft:#E6F2F0; --tile:#EEF1EC;
+  --display:'Anek Bangla','Hind Siliguri',system-ui,sans-serif;
+  --body:'Hind Siliguri',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--ground);line-height:1.5}
+a{color:inherit}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.2}
+:focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+
+/* top bar */
+.topbar{background:var(--ink);color:#E8ECEF;font-size:14px}
+.topbar .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;padding-top:8px;padding-bottom:8px}
+.topbar span{display:inline-flex;align-items:center;gap:6px}
+.topbar .group{display:flex;flex-wrap:wrap;gap:6px 20px}
+
+/* header */
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.head-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-top:14px;padding-bottom:14px}
+.logo{text-decoration:none;display:flex;flex-direction:column;line-height:1}
+.logo b{font-family:var(--display);font-weight:800;font-size:34px}
+.logo b span{color:var(--accent)}
+.logo small{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.04em}
+.search{flex:1 1 340px;display:flex;min-width:0}
+.search input{flex:1;min-width:0;height:48px;padding:0 16px;border:1.5px solid var(--line-2);border-right:none;border-radius:10px 0 0 10px;background:#FAFBF9;font-size:16px}
+.search button{height:48px;padding:0 22px;border:none;border-radius:0 10px 10px 0;background:var(--accent);color:#fff;font-weight:600;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.search button:hover{background:var(--accent-dark)}
+.head-actions{display:flex;gap:6px}
+.icon-btn{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:500;background:none;border:none;cursor:pointer}
+.icon-btn:hover{background:#F1F3EF}
+.icon-btn.cart{background:#F1F3EF;position:relative}
+.badge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.catnav{border-top:1px solid #EEF1ED}
+.catnav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.catnav a{flex:none;padding:13px 14px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent}
+.catnav a:hover{border-color:var(--accent);color:var(--accent-dark)}
+.catnav a.hl{color:var(--accent)}
+
+main{display:flex;flex-direction:column;gap:56px;padding-top:24px;padding-bottom:72px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.sec-head h2{font-size:32px;font-weight:700}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.link-more{font-weight:600;color:var(--accent-dark);text-decoration:none}
+.link-more:hover{text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px}
+.hero-main{position:relative;border-radius:22px;overflow:hidden;min-height:470px;background:var(--ink);color:#fff;display:flex;align-items:flex-end}
+.hero-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-main::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,24,32,.92) 0%,rgba(14,24,32,.78) 45%,rgba(14,24,32,.15) 100%)}
+.hero-copy{position:relative;z-index:1;padding:48px;max-width:600px;display:flex;flex-direction:column;gap:18px}
+.pill{align-self:flex-start;background:rgba(255,255,255,.12);color:#F8D2B4;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.hero-copy h1{font-size:46px;font-weight:800}
+.hero-copy p{margin:0;font-size:18px;color:#D3DBE1}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;cursor:pointer;border:none}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-dark)}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5)}.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-dark{background:var(--ink);color:#fff}.btn-dark:hover{background:#0B151C}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-dark)}
+.hero-side{display:flex;flex-direction:column;gap:20px}
+.promo{flex:1;position:relative;border-radius:22px;overflow:hidden;text-decoration:none;min-height:225px;display:flex;align-items:flex-end;color:#fff}
+.promo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.promo:hover img{transform:scale(1.04)}
+.promo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,24,32,.88) 0%,rgba(14,24,32,.35) 60%,rgba(14,24,32,.05) 100%)}
+.promo div{position:relative;z-index:1;padding:24px;display:flex;flex-direction:column;gap:6px}
+.promo small{font-weight:600;color:#F8D2B4;font-size:14px}
+.promo strong{font-family:var(--display);font-size:24px;line-height:1.25}
+.promo span{font-weight:600;font-size:15px}
+
+/* trust */
+.trust{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+.trust div{display:flex;gap:12px;align-items:flex-start}
+.trust b{display:block;font-size:16px}
+.trust small{color:var(--muted);font-size:14px}
+.trust svg{flex:none}
+
+/* countdown deal */
+.deal{background:var(--ink);color:#fff;border-radius:20px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between}
+.deal h2{font-size:28px}
+.deal p{margin:4px 0 0;color:#C9D2D9}
+.timer{display:flex;gap:10px}
+.timer div{background:var(--ink-2);border-radius:12px;min-width:72px;padding:10px 8px;text-align:center}
+.timer b{display:block;font-family:var(--display);font-size:30px;line-height:1.1}
+.timer small{color:#AFC0CC;font-size:13px}
+
+/* problems */
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.problem{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.problem:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(20,33,43,.08)}
+.problem .q{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.3}
+.problem .a{color:var(--muted);font-size:15px}
+.problem .go{margin-top:auto;font-weight:600;color:var(--accent-dark)}
+
+/* categories */
+.cat{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:box-shadow .2s}
+.cat:hover{box-shadow:0 8px 24px rgba(20,33,43,.1)}
+.cat .ph{aspect-ratio:16/10;overflow:hidden;background:var(--tile)}
+.cat .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.cat:hover .ph img{transform:scale(1.05)}
+.cat .t{padding:16px 18px 18px}
+.cat b{font-size:19px;display:block}
+.cat small{color:var(--muted);font-size:14px}
+
+/* products */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--surface);font-weight:600;font-size:15px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s}
+.card:hover{box-shadow:0 10px 28px rgba(20,33,43,.1)}
+.card .ph{position:relative;aspect-ratio:1/1;background:var(--tile);overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.05)}
+.tag{position:absolute;top:12px;left:12px;background:#fff;color:var(--teal-dark);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid #CFE3DF}
+.off{position:absolute;top:12px;right:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:4px 9px;border-radius:8px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat-name{font-size:13px;color:var(--muted)}
+.card h3{font-family:var(--body);font-size:17px;font-weight:600;line-height:1.4}
+.spec{font-size:14px;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price b{font-family:var(--display);font-size:23px}
+.price s{color:var(--muted);font-size:15px}
+.warranty{font-size:13px;color:var(--teal-dark);font-weight:600;display:flex;align-items:center;gap:6px}
+.stock{font-size:13px;color:var(--accent-dark);font-weight:600}
+.card .actions{margin-top:auto;padding-top:8px;display:flex;gap:8px}
+.card .actions .btn{flex:1;min-height:44px;font-size:15px;padding:0 12px}
+.sq{width:44px;height:44px;flex:none;border:1.5px solid var(--line-2);border-radius:10px;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.sq:hover{border-color:var(--ink)}
+.hero-main .img-fallback,.promo .img-fallback{position:absolute;inset:0}
+.img-fallback{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--muted);font-size:14px;text-align:center;padding:16px;background:repeating-linear-gradient(45deg,#EEF1EC,#EEF1EC 12px,#E8ECE6 12px,#E8ECE6 24px)}
+
+/* combos */
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.combo{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.combo .pair{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.combo .pair div{aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--tile)}
+.combo .pair img{width:100%;height:100%;object-fit:cover}
+.combo .plus{font-weight:700;font-size:22px;color:var(--muted)}
+.combo h3{font-size:20px}
+.combo p{margin:0;color:var(--muted);font-size:15px}
+.combo .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.save{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+
+/* install */
+.install{background:var(--teal-soft);border-radius:22px;padding:40px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.install h2{font-size:34px;font-weight:800}
+.install .kicker{font-weight:700;color:var(--teal-dark);font-size:14px}
+.install ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.install li{display:flex;gap:10px;align-items:flex-start;color:#33434F}
+.form{background:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:600;font-size:14px}
+.field input,.field select,.field textarea{min-height:46px;padding:10px 14px;border:1.5px solid var(--line-2);border-radius:10px;font-size:16px;background:#fff}
+.field textarea{min-height:80px;resize:vertical}
+.ok{display:none;background:var(--teal-soft);color:var(--teal-dark);border-radius:10px;padding:12px 14px;font-weight:600}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:600;font-size:17px;cursor:pointer}
+.faq details p{margin:10px 0 0;color:var(--muted)}
+
+/* footer */
+footer.site{background:var(--ink);color:#C9D2D9}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding-top:48px;padding-bottom:28px}
+.foot-grid b.h{color:#fff;display:block;margin-bottom:10px}
+.foot-grid a{display:block;text-decoration:none;padding:3px 0}
+.foot-grid a:hover{color:#fff}
+.newsletter{display:flex;margin-top:12px}
+.newsletter input{flex:1;min-width:0;height:44px;padding:0 12px;border:none;border-radius:8px 0 0 8px}
+.newsletter button{height:44px;padding:0 14px;border:none;border-radius:0 8px 8px 0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.pay{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pay span{background:#24333F;border-radius:6px;padding:4px 10px;font-size:13px;color:#E8ECEF}
+.legal{border-top:1px solid #2C3C48;padding-top:16px;padding-bottom:28px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* floating + drawer */
+.wa{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:999px;background:#128C7E;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(20,33,43,.3);z-index:40}
+.wa:hover{background:#0E7065}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);visibility:hidden;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:60;transition:transform .3s;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.toast.show{transform:translateX(-50%) translateY(0);visibility:visible}
+.scrim{position:fixed;inset:0;background:rgba(14,24,32,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:55;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h2{font-size:22px}
+.drawer-body{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.line{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center}
+.line .th{width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--tile)}
+.line .th img{width:100%;height:100%;object-fit:cover}
+.line b{font-size:15px;font-weight:600;display:block;line-height:1.35}
+.qty{display:flex;align-items:center;gap:6px;margin-top:4px}
+.qty button{width:32px;height:32px;border:1.5px solid var(--line-2);border-radius:8px;background:#fff;cursor:pointer;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:40px 0}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 20px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;justify-content:space-between}
+.row.total{font-weight:700;font-size:18px}
+
+@media (max-width:1100px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .trust{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-side{flex-direction:row}
+  .grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3{grid-template-columns:1fr}
+  .install,.faq{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .topbar .group:last-child{display:none}
+  .head-actions .label{display:none}
+  .head-row{justify-content:space-between}
+  .search{order:3;flex-basis:100%}
+  .logo b{font-size:28px}
+  .hero-main{min-height:420px}
+  .hero-copy{padding:28px 22px}
+  .hero-copy h1{font-size:30px}
+  .hero-copy p{font-size:16px}
+  .hero-side{flex-direction:column}
+  .promo{min-height:180px}
+  .trust{grid-template-columns:1fr 1fr;padding:16px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card .body{padding:10px 12px 12px}
+  .card h3{font-size:15px}
+  .card .spec,.card .cat-name{display:none}
+  .price b{font-size:19px}
+  .sec-head h2{font-size:25px}
+  .install{padding:24px}
+  .install h2{font-size:26px}
+  .deal{padding:22px}
+  .timer div{min-width:60px}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="group">
+      <span>হটলাইন: ০১৯৮২-২১১০০০</span>
+      <span>সকাল ১০টা – রাত ৯টা (শুক্রবারসহ)</span>
+    </div>
+    <div class="group">
+      <span>e-CAB সদস্য</span>
+      <span>সারা দেশে ক্যাশ অন ডেলিভারি</span>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap head-row">
+    <a href="#" class="logo" aria-label="মুক্তমার্ট হোম">
+      <b>মুক্ত<span>মার্ট</span></b>
+      <small>muktomart.com</small>
+    </a>
+    <form class="search" role="search" onsubmit="event.preventDefault();doSearch()">
+      <label for="q" class="sr-only">পণ্য খুঁজুন</label>
+      <input id="q" type="search" placeholder="কী খুঁজছেন? যেমন: মিনি UPS, এয়ার ফ্রায়ার" autocomplete="off">
+      <button type="submit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        খুঁজুন
+      </button>
+    </form>
+    <nav class="head-actions" aria-label="অ্যাকাউন্ট ও কার্ট">
+      <a href="#" class="icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span class="label">অ্যাকাউন্ট</span>
+      </a>
+      <button type="button" class="icon-btn cart" onclick="openCart()" aria-label="কার্ট খুলুন">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></svg>
+        <span class="label">কার্ট</span>
+        <span class="badge" id="cartCount">০</span>
+      </button>
+    </nav>
+  </div>
+  <nav class="catnav" aria-label="ক্যাটাগরি">
+    <div class="wrap">
+      <a href="#products" onclick="setFilter('power')">বিদ্যুৎ ব্যাকআপ</a>
+      <a href="#products" onclick="setFilter('it')">মোবাইল ও আইটি এক্সেসরিজ</a>
+      <a href="#products" onclick="setFilter('net')">নেটওয়ার্ক ও সিকিউরিটি</a>
+      <a href="#products" onclick="setFilter('kitchen')">কিচেন ও ক্রোকারিজ</a>
+      <a href="#combos">কম্বো অফার</a>
+      <a href="#install" class="hl">ইনস্টলেশন সার্ভিস</a>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="প্রধান অফার">
+    <div class="hero-main">
+      <img src="https://images.pexels.com/photos/30047570/pexels-photo-30047570.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="ল্যাপটপ আর এক্সেসরিজসহ গোছানো একটা ডেস্ক" data-fallback="হিরো ছবি">
+      <div class="hero-copy">
+        <span class="pill">শীত ও বিয়ের মৌসুমের অফার · ৩১ ডিসেম্বর পর্যন্ত</span>
+        <h1>অফিস, বাসা আর রান্নাঘরের দরকারি ডিভাইস — আসল পণ্য, লিখিত ওয়ারেন্টি</h1>
+        <p>প্রতিটা পণ্য আমরা নিজেরা পরীক্ষা করে পাঠাই। ক্যামেরা, স্মার্ট লক আর রাউটারে টেকনিশিয়ান গিয়ে সেটআপও করে দেয়।</p>
+        <div class="btn-row">
+          <a href="#products" class="btn btn-accent">অফারগুলো দেখুন</a>
+          <a href="https://wa.me/8801982211000" target="_blank" rel="noopener" class="btn btn-ghost">WhatsApp-এ জিজ্ঞেস করুন</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <a href="#products" class="promo" onclick="setFilter('kitchen')">
+        <img src="https://images.pexels.com/photos/4992827/pexels-photo-4992827.jpeg?auto=compress&cs=tinysrgb&w=800" alt="সাজানো টেবিলে প্লেট আর মোমবাতি" data-fallback="ডিনার সেট">
+        <div>
+          <small>বিয়ের উপহার</small>
+          <strong>সিরামিক ডিনার সেট, ফ্রি গিফট র‍্যাপসহ</strong>
+          <span>সেটগুলো দেখুন →</span>
+        </div>
+      </a>
+      <a href="#combos" class="promo">
+        <img src="https://images.pexels.com/photos/28348054/pexels-photo-28348054.jpeg?auto=compress&cs=tinysrgb&w=800" alt="ওয়াইফাই রাউটার" data-fallback="রাউটার">
+        <div>
+          <small>কম্বো অফার · ৳৪৫০ সাশ্রয়</small>
+          <strong>রাউটার + মিনি UPS — লোডশেডিংয়েও নেট চালু</strong>
+          <span>কম্বো দেখুন →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust" aria-label="আমাদের প্রতিশ্রুতি">
+    <div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+      <span><b>১০০% আসল পণ্য</b><small>নকল প্রমাণ হলে পুরো টাকা ফেরত</small></span>
+    </div>
+    <div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      <span><b>লিখিত ওয়ারেন্টি</b><small>মেমোতে মেয়াদ লেখা থাকে</small></span>
+    </div>
+    <div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+      <span><b>দ্রুত ডেলিভারি</b><small>চট্টগ্রামে ২৪ ঘণ্টা, বাইরে ২–৪ দিন</small></span>
+    </div>
+    <div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>
+      <span><b>৭ দিনে রিপ্লেসমেন্ট</b><small>ত্রুটি থাকলে বদলে দেব</small></span>
+    </div>
+    <div>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+      <span><b>ইনস্টলেশন সার্ভিস</b><small>ক্যামেরা, লক ও রাউটারে</small></span>
+    </div>
+  </section>
+
+  <!-- PROBLEMS -->
+  <section aria-labelledby="pb">
+    <div class="sec-head">
+      <div>
+        <h2 id="pb">আপনার সমস্যা কোনটা?</h2>
+        <p>সমস্যা বেছে নিন, আমরা দেখাব কোন পণ্যটা কাজে আসবে</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <a href="#products" class="problem" onclick="setFilter('power')">
+        <span class="q">“লোডশেডিং হলেই ইন্টারনেট বন্ধ”</span>
+        <span class="a">রাউটারে একটা মিনি UPS লাগান — বিদ্যুৎ গেলেও ৪–৬ ঘণ্টা নেট চালু থাকবে।</span>
+        <span class="go">মিনি UPS দেখুন →</span>
+      </a>
+      <a href="#products" class="problem" onclick="setFilter('net')">
+        <span class="q">“বাসার সব ঘরে ওয়াইফাই পৌঁছায় না”</span>
+        <span class="a">ডুয়াল-ব্যান্ড বা মেশ রাউটার পুরো ফ্ল্যাটে সমান সিগন্যাল দেয়।</span>
+        <span class="go">রাউটার দেখুন →</span>
+      </a>
+      <a href="#products" class="problem" onclick="setFilter('net')">
+        <span class="q">“দোকান বা বাসা মোবাইলে দেখতে চাই”</span>
+        <span class="a">ওয়াইফাই ক্যামেরা অ্যাপে লাইভ দেখায়; টেকনিশিয়ান গিয়ে লাগিয়ে দেয়।</span>
+        <span class="go">ক্যামেরা দেখুন →</span>
+      </a>
+      <a href="#products" class="problem" onclick="setFilter('kitchen')">
+        <span class="q">“কম তেলে, কম সময়ে রান্না করতে চাই”</span>
+        <span class="a">এয়ার ফ্রায়ারে প্রায় তেল ছাড়াই ভাজা যায়, ১৫–২০ মিনিটে।</span>
+        <span class="go">এয়ার ফ্রায়ার দেখুন →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section aria-labelledby="ct">
+    <div class="sec-head"><h2 id="ct">ক্যাটাগরি</h2></div>
+    <div class="grid-4">
+      <a href="#products" class="cat" onclick="setFilter('power')">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/16814788/pexels-photo-16814788.jpeg?auto=compress&cs=tinysrgb&w=700" alt="পাওয়ার ব্যাংকে ফোন চার্জ হচ্ছে" data-fallback="বিদ্যুৎ ব্যাকআপ"></div>
+        <div class="t"><b>বিদ্যুৎ ব্যাকআপ</b><small>মিনি UPS, পাওয়ার ব্যাংক, রিচার্জেবল ফ্যান ও লাইট</small></div>
+      </a>
+      <a href="#products" class="cat" onclick="setFilter('it')">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=700" alt="ল্যাপটপসহ হোম অফিস ডেস্ক" data-fallback="আইটি এক্সেসরিজ"></div>
+        <div class="t"><b>মোবাইল ও আইটি এক্সেসরিজ</b><small>GaN চার্জার, ইয়ারবাড, USB-C হাব, পোর্টেবল SSD</small></div>
+      </a>
+      <a href="#products" class="cat" onclick="setFilter('net')">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/10143239/pexels-photo-10143239.jpeg?auto=compress&cs=tinysrgb&w=700" alt="দেয়ালে লাগানো সিসি ক্যামেরা" data-fallback="নেটওয়ার্ক ও সিকিউরিটি"></div>
+        <div class="t"><b>নেটওয়ার্ক ও সিকিউরিটি</b><small>রাউটার, ওয়াইফাই ক্যামেরা, স্মার্ট ডোর লক</small></div>
+      </a>
+      <a href="#products" class="cat" onclick="setFilter('kitchen')">
+        <div class="ph"><img loading="lazy" src="https://images.pexels.com/photos/15206538/pexels-photo-15206538.jpeg?auto=compress&cs=tinysrgb&w=700" alt="রান্নাঘরে কেটলি আর টোস্টার" data-fallback="কিচেন ও ক্রোকারিজ"></div>
+        <div class="t"><b>কিচেন ও ক্রোকারিজ</b><small>এয়ার ফ্রায়ার, কেটলি, ডিনার সেট, ফ্লাস্ক</small></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- DEAL TIMER -->
+  <section class="deal" aria-label="সাপ্তাহিক অফার">
+    <div>
+      <h2>এই সপ্তাহের ফ্ল্যাশ অফার</h2>
+      <p>GaN চার্জার আর পাওয়ার ব্যাংকে অতিরিক্ত ১০% ছাড় — অফার শেষ হতে বাকি:</p>
+    </div>
+    <div class="timer" aria-live="polite">
+      <div><b id="td">০</b><small>দিন</small></div>
+      <div><b id="th">০</b><small>ঘণ্টা</small></div>
+      <div><b id="tm">০</b><small>মিনিট</small></div>
+      <div><b id="ts">০</b><small>সেকেন্ড</small></div>
+    </div>
+    <a href="#products" class="btn btn-accent" onclick="setFilter('it')">অফার দেখুন</a>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" aria-labelledby="pr">
+    <div class="sec-head">
+      <div>
+        <h2 id="pr">এখন সবচেয়ে চাহিদায়</h2>
+        <p id="resultNote">১২টি পণ্য</p>
+      </div>
+      <div class="filters" role="group" aria-label="ক্যাটাগরি ফিল্টার" id="filters"></div>
+    </div>
+    <div class="products" id="grid"></div>
+  </section>
+
+  <!-- COMBOS -->
+  <section id="combos" aria-labelledby="cb">
+    <div class="sec-head">
+      <div>
+        <h2 id="cb">কম্বো অফার</h2>
+        <p>একসাথে কিনলে কম দাম, এক ডেলিভারিতে সব</p>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="combo">
+        <div class="pair">
+          <div><img loading="lazy" src="https://images.pexels.com/photos/28348054/pexels-photo-28348054.jpeg?auto=compress&cs=tinysrgb&w=500" alt="রাউটার" data-fallback="রাউটার"></div>
+          <span class="plus" aria-hidden="true">+</span>
+          <div><img loading="lazy" src="https://images.pexels.com/photos/4072683/pexels-photo-4072683.jpeg?auto=compress&cs=tinysrgb&w=500" alt="মিনি UPS" data-fallback="মিনি UPS"></div>
+        </div>
+        <h3>রাউটার + মিনি UPS</h3>
+        <p>ফ্রিল্যান্সার আর নতুন সংযোগের জন্য: সেটআপ করে দেওয়া হবে।</p>
+        <div class="foot">
+          <div><span class="save">৳৪৫০ সাশ্রয়</span><div class="price"><b>৳৪,৮৫০</b><s>৳৫,৩০০</s></div></div>
+          <button type="button" class="btn btn-dark" onclick="addCombo('রাউটার + মিনি UPS কম্বো',4850,'28348054')">কম্বো নিন</button>
+        </div>
+      </div>
+      <div class="combo">
+        <div class="pair">
+          <div><img loading="lazy" src="https://images.pexels.com/photos/29461935/pexels-photo-29461935.jpeg?auto=compress&cs=tinysrgb&w=500" alt="এয়ার ফ্রায়ার" data-fallback="এয়ার ফ্রায়ার"></div>
+          <span class="plus" aria-hidden="true">+</span>
+          <div><img loading="lazy" src="https://images.pexels.com/photos/6508341/pexels-photo-6508341.jpeg?auto=compress&cs=tinysrgb&w=500" alt="ইলেকট্রিক কেটলি" data-fallback="কেটলি"></div>
+        </div>
+        <h3>এয়ার ফ্রায়ার + ইলেকট্রিক কেটলি</h3>
+        <p>নতুন সংসারের জন্য উপহার হিসেবে সবচেয়ে বেশি নেওয়া কম্বো।</p>
+        <div class="foot">
+          <div><span class="save">৳৬০০ সাশ্রয়</span><div class="price"><b>৳৯,০০০</b><s>৳৯,৬০০</s></div></div>
+          <button type="button" class="btn btn-dark" onclick="addCombo('এয়ার ফ্রায়ার + কেটলি কম্বো',9000,'29461935')">কম্বো নিন</button>
+        </div>
+      </div>
+      <div class="combo">
+        <div class="pair">
+          <div><img loading="lazy" src="https://images.pexels.com/photos/5589597/pexels-photo-5589597.jpeg?auto=compress&cs=tinysrgb&w=500" alt="সিসি ক্যামেরা" data-fallback="ক্যামেরা"></div>
+          <span class="plus" aria-hidden="true">+</span>
+          <div><img loading="lazy" src="https://images.pexels.com/photos/3361486/pexels-photo-3361486.jpeg?auto=compress&cs=tinysrgb&w=500" alt="স্টোরেজ ডিভাইস" data-fallback="মেমোরি কার্ড"></div>
+        </div>
+        <h3>ওয়াইফাই ক্যামেরা + ৬৪GB কার্ড + ইনস্টলেশন</h3>
+        <p>দোকান বা বাসার জন্য পুরো সমাধান, টেকনিশিয়ান গিয়ে চালু করে দেবে।</p>
+        <div class="foot">
+          <div><span class="save">ইনস্টলেশন ফ্রি</span><div class="price"><b>৳৫,২৫০</b><s>৳৫,৯৫০</s></div></div>
+          <button type="button" class="btn btn-dark" onclick="addCombo('ক্যামেরা + কার্ড + ইনস্টলেশন',5250,'5589597')">কম্বো নিন</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install" class="install" aria-labelledby="ins">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <span class="kicker">শুধু বিক্রি নয়, সেটআপও আমরা করি</span>
+      <h2 id="ins">ক্যামেরা, স্মার্ট লক আর রাউটার — টেকনিশিয়ান বাসায় গিয়ে লাগিয়ে দেবে</h2>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>চট্টগ্রাম ও ঢাকা শহরে ইনস্টলেশন ফি ৳৫০০ থেকে</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>অ্যাপ সেটআপ করে মোবাইলে চালানো শিখিয়ে দেওয়া হয়</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4.5 4.5L19 7"/></svg>ইনস্টলেশনের পর ৩০ দিন ফ্রি সাপোর্ট</li>
+      </ul>
+    </div>
+    <form class="form" onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';this.reset()">
+      <div class="field"><label for="nm">আপনার নাম</label><input id="nm" required autocomplete="name"></div>
+      <div class="field"><label for="ph">মোবাইল নম্বর</label><input id="ph" type="tel" required inputmode="tel" placeholder="০১XXXXXXXXX" autocomplete="tel"></div>
+      <div class="field"><label for="sv">কী লাগাবেন</label>
+        <select id="sv"><option>সিসি / ওয়াইফাই ক্যামেরা</option><option>স্মার্ট ডোর লক</option><option>ওয়াইফাই রাউটার / মেশ</option></select>
+      </div>
+      <button type="submit" class="btn btn-teal">কল ব্যাক চাই</button>
+      <div class="ok" role="status">ধন্যবাদ! আমাদের টিম শিগগিরই আপনাকে কল করবে।</div>
+    </form>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" aria-labelledby="fq">
+    <div>
+      <h2 id="fq" style="font-size:32px">সাধারণ প্রশ্ন</h2>
+      <p style="color:var(--muted);margin:8px 0 0">আরও কিছু জানার থাকলে WhatsApp-এ মেসেজ দিন, সাধারণত ৩০ মিনিটের মধ্যে উত্তর দিই।</p>
+    </div>
+    <div>
+      <details open><summary>ডেলিভারি চার্জ কত?</summary><p>চট্টগ্রাম শহরে ৳৭০, দেশের অন্য জায়গায় ৳১৩০। ৳৫,০০০-এর বেশি অর্ডারে চট্টগ্রামে ডেলিভারি ফ্রি।</p></details>
+      <details><summary>ওয়ারেন্টি ক্লেইম কীভাবে করব?</summary><p>মেমো আর পণ্য নিয়ে আমাদের অফিসে আসুন অথবা কুরিয়ারে পাঠান। ওয়ারেন্টির মধ্যে মেরামত বা রিপ্লেসমেন্ট বিনা খরচে।</p></details>
+      <details><summary>পণ্য পছন্দ না হলে ফেরত দেওয়া যাবে?</summary><p>ডেলিভারির সময় পণ্য দেখে নিন। ত্রুটি থাকলে ৭ দিনের মধ্যে জানালে বদলে দেওয়া হবে।</p></details>
+      <details><summary>কী কী উপায়ে টাকা দেওয়া যায়?</summary><p>ক্যাশ অন ডেলিভারি, বিকাশ, নগদ আর কার্ড। ১০,০০০ টাকার বেশি অর্ডারে ডেলিভারি চার্জ অগ্রিম দিতে হয়।</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <b class="h" style="font-family:var(--display);font-size:30px;font-weight:800">মুক্তমার্ট</b>
+      <span>চট্টগ্রাম, বাংলাদেশ</span><br>
+      <span>হটলাইন: ০১৯৮২-২১১০০০</span>
+      <form class="newsletter" onsubmit="event.preventDefault();toast('সাবস্ক্রাইব করার জন্য ধন্যবাদ!');this.reset()">
+        <label for="nl" class="sr-only">মোবাইল বা ইমেইল</label>
+        <input id="nl" placeholder="অফার পেতে মোবাইল নম্বর দিন" required>
+        <button type="submit">যোগ দিন</button>
+      </form>
+    </div>
+    <div>
+      <b class="h">ক্রেতা সেবা</b>
+      <a href="#">অর্ডার ট্র্যাক করুন</a>
+      <a href="#">রিটার্ন ও রিফান্ড নীতি</a>
+      <a href="#">ওয়ারেন্টি নীতি</a>
+      <a href="#">ডেলিভারি তথ্য</a>
+    </div>
+    <div>
+      <b class="h">প্রতিষ্ঠান</b>
+      <a href="#">আমাদের সম্পর্কে</a>
+      <a href="#">যোগাযোগ</a>
+      <a href="#">শর্তাবলি</a>
+      <a href="#">প্রাইভেসি পলিসি</a>
+    </div>
+    <div>
+      <b class="h">বৈধতা ও পেমেন্ট</b>
+      <span>ট্রেড লাইসেন্স নং: [নম্বর]</span><br>
+      <span>BIN: [নম্বর] · e-CAB সদস্য নং: [নম্বর]</span>
+      <div class="pay"><span>ক্যাশ অন ডেলিভারি</span><span>বিকাশ</span><span>নগদ</span><span>VISA / Mastercard</span></div>
+    </div>
+  </div>
+  <div class="wrap legal">
+    <span>© ২০২৬ মুক্তমার্ট। সর্বস্বত্ব সংরক্ষিত।</span>
+    <span>ছবি: Pexels (ফ্রি লাইসেন্স)</span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/8801982211000" target="_blank" rel="noopener" aria-label="WhatsApp-এ চ্যাট করুন">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c.3 2 2.5 4.3 4.5 4.6l1-1 1.8.8-.4 1.6c-3.4.3-7.4-3.7-7.1-7.1l1.6-.4.8 1.8z"/></svg>
+</a>
+
+<!-- cart drawer -->
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="আপনার কার্ট" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>আপনার কার্ট</h2>
+    <button type="button" class="sq" onclick="closeCart()" aria-label="কার্ট বন্ধ করুন">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var IMG = function (id, w) { return 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + (w || 600); };
+var PRODUCTS = [
+  { id: 1, g: 'power', cat: 'বিদ্যুৎ ব্যাকআপ', name: 'রাউটার মিনি UPS, 12V', spec: '১০৪০০mAh · ৪–৬ ঘণ্টা ব্যাকআপ', price: 1850, old: 2200, img: '4072683', tag: 'লোডশেডিংয়ে নেট চালু', warranty: '৬ মাস', stock: 'মাত্র ৯টি বাকি' },
+  { id: 2, g: 'power', cat: 'বিদ্যুৎ ব্যাকআপ', name: 'পাওয়ার ব্যাংক ২০,০০০mAh, PD ফাস্ট চার্জ', spec: '২২.৫W · USB-C ইন/আউট', price: 2450, old: 2900, img: '37475677', tag: 'বেস্ট সেলার', warranty: '১ বছর' },
+  { id: 3, g: 'it', cat: 'মোবাইল ও আইটি', name: 'GaN চার্জার ৬৫W, ৩ পোর্ট', spec: '২×USB-C + ১×USB-A', price: 2990, old: 3500, img: '4097206', tag: 'ল্যাপটপ + ফোন', warranty: '১ বছর' },
+  { id: 4, g: 'it', cat: 'মোবাইল ও আইটি', name: 'ওয়্যারলেস ইয়ারবাড, নয়েজ ক্যানসেলিং', spec: 'ব্লুটুথ ৫.৩ · ৩০ ঘণ্টা ব্যাটারি', price: 2250, old: 2800, img: '7417547', tag: 'নতুন এসেছে', warranty: '৬ মাস' },
+  { id: 5, g: 'it', cat: 'মোবাইল ও আইটি', name: 'USB-C হাব, ৭-ইন-১', spec: 'HDMI 4K · ৩×USB · কার্ড রিডার', price: 2650, old: 3200, img: '4195404', tag: 'অফিসের পছন্দ', warranty: '১ বছর' },
+  { id: 6, g: 'it', cat: 'মোবাইল ও আইটি', name: 'পোর্টেবল SSD ৫১২GB', spec: 'USB-C · ১০৫০MB/s পর্যন্ত', price: 5900, old: 6800, img: '3361486', tag: 'দ্রুত ট্রান্সফার', warranty: '৩ বছর' },
+  { id: 7, g: 'net', cat: 'নেটওয়ার্ক ও সিকিউরিটি', name: 'ডুয়াল-ব্যান্ড গিগাবিট ওয়াইফাই রাউটার', spec: 'AC1200 · ৪ অ্যান্টেনা', price: 3450, old: 3990, img: '28348054', tag: 'ইনস্টলেশনসহ', warranty: '১ বছর' },
+  { id: 8, g: 'net', cat: 'নেটওয়ার্ক ও সিকিউরিটি', name: 'আউটডোর ওয়াইফাই ক্যামেরা, 2K', spec: 'নাইট ভিশন · মোবাইল অ্যাপ', price: 4200, old: 4800, img: '5589597', tag: 'মোবাইলে লাইভ', warranty: '১ বছর', stock: 'মাত্র ৬টি বাকি' },
+  { id: 9, g: 'kitchen', cat: 'কিচেন ও ক্রোকারিজ', name: 'ডিজিটাল এয়ার ফ্রায়ার ৪.৫ লিটার', spec: '১৫০০W · ৮টি প্রিসেট', price: 7950, old: 9500, img: '29461935', tag: 'তেল ছাড়া রান্না', warranty: '১ বছর' },
+  { id: 10, g: 'kitchen', cat: 'কিচেন ও ক্রোকারিজ', name: 'স্টেইনলেস ইলেকট্রিক কেটলি ১.৮ লিটার', spec: 'অটো কাট-অফ · ১৫০০W', price: 1650, old: 1950, img: '6508341', tag: 'শীতের দরকারি', warranty: '৬ মাস' },
+  { id: 11, g: 'kitchen', cat: 'কিচেন ও ক্রোকারিজ', name: 'সিরামিক ডিনার সেট, ৩২ পিস', spec: '৬ জনের জন্য · মাইক্রোওয়েভ সেফ', price: 8500, old: 10200, img: '7180611', tag: 'বিয়ের উপহার', warranty: 'ভাঙা পৌঁছালে বদল' },
+  { id: 12, g: 'kitchen', cat: 'কিচেন ও ক্রোকারিজ', name: 'ভ্যাকুয়াম ফ্লাস্ক ১ লিটার', spec: '১২ ঘণ্টা গরম · ২৪ ঘণ্টা ঠান্ডা', price: 1150, old: 1400, img: '7879977', tag: 'অফিস ও ভ্রমণে', warranty: '৬ মাস' }
+];
+var FILTERS = [['all','সব'],['power','বিদ্যুৎ ব্যাকআপ'],['it','আইটি'],['net','নেটওয়ার্ক'],['kitchen','কিচেন']];
+var state = { filter: 'all', query: '', cart: [] };
+
+function bn(n) { return Number(n).toLocaleString('bn-BD'); }
+function tk(n) { return '৳' + bn(n); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+function fallback(img) {
+  var d = document.createElement('div');
+  d.className = 'img-fallback';
+  d.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><span>' + esc(img.getAttribute('data-fallback') || img.alt || 'ছবি') + '</span>';
+  img.replaceWith(d);
+}
+function watchImages(root) {
+  (root || document).querySelectorAll('img').forEach(function (img) {
+    if (!img.getAttribute('data-fallback')) img.setAttribute('data-fallback', img.alt);
+    if (img.complete && img.naturalWidth === 0) fallback(img);
+    else img.addEventListener('error', function () { fallback(img); }, { once: true });
+  });
+}
+
+function renderFilters() {
+  document.getElementById('filters').innerHTML = FILTERS.map(function (f) {
+    return '<button type="button" class="chip" aria-pressed="' + (state.filter === f[0]) + '" onclick="setFilter(\'' + f[0] + '\')">' + f[1] + '</button>';
+  }).join('');
+}
+function renderGrid() {
+  var q = state.query.trim().toLowerCase();
+  var list = PRODUCTS.filter(function (p) {
+    return (state.filter === 'all' || p.g === state.filter) && (!q || (p.name + ' ' + p.spec + ' ' + p.cat).toLowerCase().indexOf(q) !== -1);
+  });
+  document.getElementById('resultNote').textContent = list.length ? bn(list.length) + 'টি পণ্য' + (q ? ' — “' + state.query + '” খোঁজার ফল' : '') : 'কোনো পণ্য পাওয়া যায়নি — অন্য নামে খুঁজে দেখুন';
+  document.getElementById('grid').innerHTML = list.map(function (p) {
+    var off = Math.round((1 - p.price / p.old) * 100);
+    return '<article class="card">' +
+      '<div class="ph"><img loading="lazy" src="' + IMG(p.img) + '" alt="' + esc(p.name) + '" data-fallback="' + esc(p.name) + '"><span class="tag">' + p.tag + '</span><span class="off">-' + bn(off) + '%</span></div>' +
+      '<div class="body"><span class="cat-name">' + p.cat + '</span><h3>' + p.name + '</h3><span class="spec">' + p.spec + '</span>' +
+      '<div class="price"><b>' + tk(p.price) + '</b><s>' + tk(p.old) + '</s></div>' +
+      '<span class="warranty"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>ওয়ারেন্টি: ' + p.warranty + '</span>' +
+      (p.stock ? '<span class="stock">' + p.stock + '</span>' : '') +
+      '<div class="actions"><button type="button" class="btn btn-accent" onclick="buyNow(' + p.id + ')">অর্ডার করুন</button>' +
+      '<button type="button" class="sq" onclick="addToCart(' + p.id + ')" aria-label="' + esc(p.name) + ' কার্টে যোগ করুন"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><path d="M14 2v5M11.5 4.5h5"/></svg></button></div>' +
+      '</div></article>';
+  }).join('');
+  watchImages(document.getElementById('grid'));
+}
+function setFilter(f) { state.filter = f; state.query = ''; document.getElementById('q').value = ''; renderFilters(); renderGrid(); }
+function doSearch() {
+  state.query = document.getElementById('q').value; state.filter = 'all';
+  renderFilters(); renderGrid();
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* cart */
+function findLine(key) { for (var i = 0; i < state.cart.length; i++) if (state.cart[i].key === key) return state.cart[i]; return null; }
+function addLine(key, name, price, img) {
+  var l = findLine(key);
+  if (l) l.qty++; else state.cart.push({ key: key, name: name, price: price, img: img, qty: 1 });
+  renderCart(); toast('কার্টে যোগ হয়েছে: ' + name);
+}
+function addToCart(id) { var p = PRODUCTS.filter(function (x) { return x.id === id; })[0]; addLine('p' + id, p.name, p.price, p.img); }
+function addCombo(name, price, img) { addLine('c' + name, name, price, img); }
+function buyNow(id) { addToCart(id); openCart(); }
+function changeQty(key, d) {
+  var l = findLine(key); if (!l) return;
+  l.qty += d; if (l.qty <= 0) state.cart = state.cart.filter(function (x) { return x.key !== key; });
+  renderCart();
+}
+function renderCart() {
+  var count = state.cart.reduce(function (s, l) { return s + l.qty; }, 0);
+  var sub = state.cart.reduce(function (s, l) { return s + l.qty * l.price; }, 0);
+  document.getElementById('cartCount').textContent = bn(count);
+  var body = document.getElementById('cartBody'), foot = document.getElementById('cartFoot');
+  if (!state.cart.length) {
+    body.innerHTML = '<p class="empty">কার্ট এখন খালি।<br>পছন্দের পণ্য যোগ করুন।</p>';
+    foot.innerHTML = '<a href="#products" class="btn btn-dark" onclick="closeCart()">কেনাকাটা শুরু করুন</a>';
+    return;
+  }
+  body.innerHTML = state.cart.map(function (l) {
+    return '<div class="line"><div class="th"><img src="' + IMG(l.img, 200) + '" alt="" data-fallback="ছবি"></div>' +
+      '<div><b>' + esc(l.name) + '</b><div class="qty"><button type="button" aria-label="কমান" onclick="changeQty(\'' + l.key + '\',-1)">−</button><span>' + bn(l.qty) + '</span><button type="button" aria-label="বাড়ান" onclick="changeQty(\'' + l.key + '\',1)">+</button></div></div>' +
+      '<strong>' + tk(l.qty * l.price) + '</strong></div>';
+  }).join('') +
+  '<form id="checkout" style="display:flex;flex-direction:column;gap:12px;margin-top:8px;border-top:1px solid var(--line);padding-top:16px" onsubmit="event.preventDefault();placeOrder()">' +
+  '<b style="font-size:17px">ডেলিভারির তথ্য</b>' +
+  '<div class="field"><label for="cn">নাম</label><input id="cn" required autocomplete="name"></div>' +
+  '<div class="field"><label for="cp">মোবাইল নম্বর</label><input id="cp" type="tel" inputmode="tel" required placeholder="০১XXXXXXXXX" autocomplete="tel"></div>' +
+  '<div class="field"><label for="ca">পূর্ণ ঠিকানা</label><textarea id="ca" required autocomplete="street-address"></textarea></div>' +
+  '<div class="field"><label for="cz">এলাকা</label><select id="cz" onchange="renderTotals()"><option value="70">চট্টগ্রাম শহর (৳৭০)</option><option value="130">চট্টগ্রামের বাইরে (৳১৩০)</option></select></div>' +
+  '</form>';
+  watchImages(body);
+  renderTotals();
+}
+function renderTotals() {
+  var sub = state.cart.reduce(function (s, l) { return s + l.qty * l.price; }, 0);
+  var zone = document.getElementById('cz');
+  var ship = zone ? Number(zone.value) : 70;
+  if (ship === 70 && sub >= 5000) ship = 0;
+  document.getElementById('cartFoot').innerHTML =
+    '<div class="row"><span>সাবটোটাল</span><span>' + tk(sub) + '</span></div>' +
+    '<div class="row"><span>ডেলিভারি</span><span>' + (ship ? tk(ship) : 'ফ্রি') + '</span></div>' +
+    '<div class="row total"><span>মোট</span><span>' + tk(sub + ship) + '</span></div>' +
+    '<button type="submit" form="checkout" class="btn btn-accent">অর্ডার কনফার্ম করুন (ক্যাশ অন ডেলিভারি)</button>';
+}
+function placeOrder() {
+  var no = 'MM' + String(Date.now()).slice(-6);
+  state.cart = [];
+  document.getElementById('cartCount').textContent = bn(0);
+  document.getElementById('cartBody').innerHTML = '<div style="text-align:center;padding:40px 10px"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#0F6E68" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><h2 style="margin-top:12px">অর্ডার হয়েছে!</h2><p style="color:var(--muted)">অর্ডার নম্বর: <b>' + no + '</b><br>কনফার্ম করতে আমাদের টিম শিগগিরই কল করবে।</p></div>';
+  document.getElementById('cartFoot').innerHTML = '<button type="button" class="btn btn-dark" onclick="closeCart();renderCart()">ঠিক আছে</button>';
+}
+var lastFocus = null;
+function openCart() {
+  lastFocus = document.activeElement;
+  document.getElementById('drawer').classList.add('open'); document.getElementById('drawer').setAttribute('aria-hidden', 'false');
+  document.getElementById('scrim').classList.add('open');
+  setTimeout(function () { var b = document.querySelector('#drawer .sq'); if (b) b.focus(); }, 50);
+}
+function closeCart() {
+  document.getElementById('drawer').classList.remove('open'); document.getElementById('drawer').setAttribute('aria-hidden', 'true');
+  document.getElementById('scrim').classList.remove('open');
+  if (lastFocus) lastFocus.focus();
+}
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && document.getElementById('drawer').classList.contains('open')) closeCart(); });
+
+var toastTimer;
+function toast(msg) {
+  var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+
+/* countdown to the coming Saturday midnight (Dhaka time) */
+function tick() {
+  var now = new Date();
+  var end = new Date(now); end.setDate(now.getDate() + ((6 - now.getDay() + 7) % 7 || 7)); end.setHours(23, 59, 59, 0);
+  var s = Math.max(0, Math.floor((end - now) / 1000));
+  document.getElementById('td').textContent = bn(Math.floor(s / 86400));
+  document.getElementById('th').textContent = bn(Math.floor(s % 86400 / 3600));
+  document.getElementById('tm').textContent = bn(Math.floor(s % 3600 / 60));
+  document.getElementById('ts').textContent = bn(s % 60);
+}
+
+renderFilters(); renderGrid(); renderCart(); watchImages(document); tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

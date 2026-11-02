@@ -1,0 +1,53 @@
+/* Product card — the home page "Popular right now" design, shared by every
+   product grid (home, shop, categories, search, wishlist). Self-contained so it
+   renders the same inside Tailwind-styled pages. */
+
+.mm-card{
+  --ink:#14212B; --surface:#FFFFFF; --line:#DDE2DC; --muted:#5B6670;
+  --accent:#C2410C; --accent-dark:#9A3412; --teal-dark:#0F5F59; --tile:#EEF1EC;
+  --display:var(--font-anek-bangla),var(--font-hind-siliguri),system-ui,sans-serif;
+  height:100%;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  display:flex;flex-direction:column;color:var(--ink);font-family:var(--font-hind-siliguri),system-ui,sans-serif;
+  line-height:1.5;transition:box-shadow .25s,transform .25s;
+}
+.mm-card:hover{box-shadow:0 14px 32px rgba(20,33,43,.1);transform:translateY(-3px)}
+.mm-card .ph{position:relative;display:block;width:100%;aspect-ratio:4/3;background:var(--tile);overflow:hidden}
+.mm-card .ph-btn{position:absolute;inset:0;display:block;border:0;padding:0;background:none;cursor:pointer}
+.mm-card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mm-card:hover .ph img{transform:scale(1.05)}
+.mm-card .tag{position:absolute;z-index:1;top:12px;left:12px;background:rgba(255,255,255,.95);color:var(--teal-dark);font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px}
+.mm-card .off{position:absolute;z-index:1;bottom:12px;left:12px;background:var(--accent);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:8px}
+.mm-card .fav{position:absolute;z-index:2;top:10px;right:10px;width:38px;height:38px;border-radius:999px;border:none;background:rgba(255,255,255,.95);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(20,33,43,.12);transition:color .2s,transform .2s}
+.mm-card .fav:hover{transform:scale(1.08)}
+.mm-card .fav[aria-pressed="true"]{color:var(--accent)}
+.mm-card .body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.mm-card .cat-name{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.2}
+.mm-card h3{margin:0;font-family:var(--display);font-size:17px;font-weight:700;line-height:1.2}
+.mm-card h3 a{text-decoration:none;color:inherit}
+.mm-card h3 a:hover{color:var(--accent-dark)}
+.mm-card .spec{font-size:13px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mm-card .variants{font-size:12px;color:var(--teal-dark);font-weight:600;display:flex;align-items:center;gap:4px;line-height:1.2}
+.mm-card .buy{margin-top:auto;padding-top:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mm-card .price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;line-height:1}
+.mm-card .price b{font-family:var(--display);font-size:20px}
+.mm-card .price s{color:var(--muted);font-size:14px}
+.mm-card .add{display:inline-flex;align-items:center;gap:4px;min-height:42px;padding:0 16px 0 12px;border:none;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s,transform .2s}
+.mm-card .add:hover{background:var(--accent-dark)}
+.mm-card .add:active{transform:scale(.97)}
+.mm-card :focus-visible{outline:3px solid #F59E0B;outline-offset:2px}
+
+.mm-card.is-skeleton{animation:mm-card-pulse 1.4s ease-in-out infinite}
+.mm-card.is-skeleton:hover{box-shadow:none;transform:none}
+.mm-card .sk{background:var(--tile);border-radius:6px}
+@keyframes mm-card-pulse{50%{opacity:.6}}
+
+/* Narrow cards (phones, two per row): keep name, price and add button. */
+@media (max-width:640px){
+  .mm-card .body{padding:10px 12px 12px}
+  .mm-card h3{font-size:16px}
+  .mm-card .spec,.mm-card .cat-name,.mm-card .variants{display:none}
+  .mm-card .price b{font-size:19px}
+  .mm-card .add{min-height:38px;width:38px;padding:0;justify-content:center}
+  .mm-card .add span{display:none}
+  .mm-card .fav{width:34px;height:34px}
+}

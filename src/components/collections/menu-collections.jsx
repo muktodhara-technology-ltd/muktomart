@@ -1,101 +1,62 @@
+"use client";
+
 import Link from "next/link";
 import { LuArrowRight } from "react-icons/lu";
 import { BrandMark } from "@/components/layout/brand-logo";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 import { buildShopEditHref, shopHrefForCategory } from "@/data/shop-edits";
-import { getProducts } from "@/lib/products";
+import { useStore } from "@/contexts/store-context";
 
-export const MENU_CATEGORIES = [
-  {
-    id: "starters",
-    title: "Starters",
-    image:
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80",
-  },
-  {
-    id: "mains",
-    title: "Mains",
-    image:
-      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80",
-  },
-  {
-    id: "desserts",
-    title: "Desserts",
-    image:
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80",
-  },
-  {
-    id: "beverages",
-    title: "Drinks",
-    image:
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80",
-  },
-];
-
-/** Tag-based collections, shown as extra plates on the /collections page. */
+/** Tag-based collections, shown as extra tiles on the /collections page. Pictures come from their products. */
 export const MENU_TAG_COLLECTIONS = [
   {
     id: "featured",
-    title: "Chef's Specials",
+    title: "Best Sellers",
     href: buildShopEditHref("featured"),
     tag: "featured",
-    image:
-      "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=600&q=80",
   },
   {
     id: "new",
-    title: "New Dishes",
+    title: "New Arrivals",
     href: buildShopEditHref("new-arrivals"),
     tag: "new",
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&q=80",
   },
   {
     id: "sale",
-    title: "Today's Offers",
+    title: "This Week's Offers",
     href: buildShopEditHref("sale"),
     tag: "sale",
-    image:
-      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
   },
   {
     id: "all",
-    title: "Full Menu",
-    href: buildShopEditHref("full-edit"),
-    image:
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80",
+    title: "All Products",
+    href: buildShopEditHref("all-products"),
   },
 ];
 
 export const MENU_HIGHLIGHTS = [
   {
-    eyebrow: "Chef's specials",
-    title: "Plates the kitchen is proud of",
+    eyebrow: "Best sellers",
+    title: "Most-ordered accessories right now",
     href: buildShopEditHref("featured"),
     tag: "featured",
-    image:
-      "https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=900&q=80",
   },
   {
-    eyebrow: "New on the menu",
-    title: "Fresh dishes added this week",
+    eyebrow: "Just landed",
+    title: "New devices added this week",
     href: buildShopEditHref("new-arrivals"),
     tag: "new",
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900&q=80",
   },
   {
-    eyebrow: "Today's offers",
-    title: "Favourites at a lighter price",
+    eyebrow: "This week's offers",
+    title: "Popular accessories at a lower price",
     href: buildShopEditHref("sale"),
     tag: "sale",
-    image:
-      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900&q=80",
   },
 ];
 
-function dishCount(count) {
-  return `${count} ${count === 1 ? "dish" : "dishes"}`;
+function itemCount(count) {
+  return `${count} ${count === 1 ? "item" : "items"}`;
 }
 
 export function MenuDivider({ className = "" }) {
@@ -112,29 +73,35 @@ export function MenuDivider({ className = "" }) {
 }
 
 /**
- * Round "plate" tiles, one per menu category. `withCollections` adds the
- * tag-based collections (specials, new, offers, full menu) after them.
+ * Image tiles, one per product category. `withCollections` adds the
+ * tag-based collections (best sellers, new, offers, all products) after them.
  */
 export function MenuCategoryGrid({ className = "", withCollections = false }) {
-  const products = getProducts();
+  const { products, categories } = useStore();
   const items = [
-    ...MENU_CATEGORIES.map((category) => ({
-      id: category.id,
-      title: category.title,
-      image: category.image,
-      href: shopHrefForCategory(category.id),
-      count: products.filter((p) => p.category === category.id).length,
-    })),
+    ...categories.map((category) => {
+      const inCategory = products.filter((p) => p.category === category.id);
+      return {
+        id: category.id,
+        title: category.title,
+        image: category.image ?? inCategory[0]?.images?.[0],
+        href: shopHrefForCategory(category.id),
+        count: inCategory.length,
+      };
+    }),
     ...(withCollections
-      ? MENU_TAG_COLLECTIONS.map((collection) => ({
-          id: collection.id,
-          title: collection.title,
-          image: collection.image,
-          href: collection.href,
-          count: collection.tag
-            ? products.filter((p) => p.tags?.includes(collection.tag)).length
-            : products.length,
-        }))
+      ? MENU_TAG_COLLECTIONS.map((collection) => {
+          const tagged = collection.tag
+            ? products.filter((p) => p.tags?.includes(collection.tag))
+            : products;
+          return {
+            id: `tag-${collection.id}`,
+            title: collection.title,
+            image: tagged[0]?.images?.[0],
+            href: collection.href,
+            count: tagged.length,
+          };
+        })
       : []),
   ];
 
@@ -162,7 +129,7 @@ export function MenuCategoryGrid({ className = "", withCollections = false }) {
               {category.title}
             </span>
             <span className="mt-0.5 text-xs font-medium uppercase tracking-[0.16em] text-stone-500">
-              {dishCount(category.count)}
+              {itemCount(category.count)}
             </span>
           </Link>
         </li>
@@ -171,10 +138,10 @@ export function MenuCategoryGrid({ className = "", withCollections = false }) {
   );
 }
 
-/** Wide banner cards for tagged dishes (specials, new, offers). */
+/** Wide banner cards for tagged products (best sellers, new, offers). */
 export function MenuHighlightGrid({ className = "" }) {
-  const products = getProducts();
-  const count = (tag) => products.filter((p) => p.tags?.includes(tag)).length;
+  const { products } = useStore();
+  const tagged = (tag) => products.filter((p) => p.tags?.includes(tag));
 
   return (
     <ul className={`grid gap-4 lg:grid-cols-3 lg:gap-5 ${className}`}>
@@ -185,7 +152,7 @@ export function MenuHighlightGrid({ className = "" }) {
             className="relative flex aspect-[16/9] overflow-hidden rounded-2xl bg-stone-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--secondary)] lg:aspect-[4/3]"
           >
             <ImageWithFallback
-              src={item.image}
+              src={tagged(item.tag)[0]?.images?.[0]}
               alt=""
               sizes="(max-width: 1024px) 100vw, 33vw"
               imageClassName="object-cover"
@@ -202,10 +169,10 @@ export function MenuHighlightGrid({ className = "" }) {
                 {item.title}
               </span>
               <span className="mt-2 text-xs text-white/70">
-                {dishCount(count(item.tag))}
+                {itemCount(tagged(item.tag).length)}
               </span>
               <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--secondary)] px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--primary)]">
-                View dishes
+                View products
                 <LuArrowRight className="h-3.5 w-3.5" aria-hidden />
               </span>
             </span>

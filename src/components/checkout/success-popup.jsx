@@ -36,8 +36,8 @@ export default function SuccessPopup({ orderId, total }) {
 
         <div className="p-8 text-center">
           <p className="text-base leading-relaxed text-stone-600">
-            Thank you for ordering from ERP17 Restaurant! Our kitchen has
-            received your order and will start cooking right away. We&apos;ll
+            Thank you for ordering from Mukto Mart! We have
+            received your order and will pack it shortly. We&apos;ll
             send you an SMS when it&apos;s on the way.
           </p>
 
@@ -58,7 +58,7 @@ export default function SuccessPopup({ orderId, total }) {
                 href="/shop"
                 className="block rounded-full border border-stone-300 py-3.5 text-base font-semibold text-stone-800"
               >
-                Back to menu
+                Back to shop
               </Link>
             </div>
           </div>

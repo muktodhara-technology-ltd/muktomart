@@ -5,11 +5,11 @@ import { ProductsCatalog } from "@/components/product/products-catalog";
 import { ProductCardSkeleton } from "@/components/product/product-card";
 import { Container } from "@/components/layout/container";
 import { getShopEdit } from "@/data/shop-edits";
-import { getProducts } from "@/lib/products";
+import { loadStore } from "@/lib/api/server";
 
 function CatalogFallback() {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: 12 }).map((_, i) => (
         <li key={i}>
           <ProductCardSkeleton />
@@ -21,23 +21,23 @@ function CatalogFallback() {
 
 export async function generateMetadata({ params }) {
   const { edit } = await params;
-  const config = getShopEdit(edit);
+  const { categories } = await loadStore();
+  const config = getShopEdit(edit, categories);
   if (!config) {
     return { title: "Collection" };
   }
   return {
     title: config.label,
-    description: `${config.label} at ERP17 Restaurant.`,
+    description: `${config.label}.`,
   };
 }
 
 export default async function CollectionEditPage({ params }) {
   const { edit } = await params;
-  if (!getShopEdit(edit)) {
+  const { products, categories } = await loadStore();
+  if (!getShopEdit(edit, categories)) {
     notFound();
   }
-
-  const products = getProducts();
 
   return (
     <Container className="py-8 sm:py-10">

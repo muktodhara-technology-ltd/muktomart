@@ -1,31 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { LuBanknote, LuChefHat, LuSmile, LuTruck } from "react-icons/lu";
 import { Container } from "@/components/layout/container";
-
-const ITEMS = [
-  {
-    title: "Delivery charge",
-    text: "Halishahar ৳40 · Chittagong ৳80",
-    icon: LuTruck,
-  },
-  {
-    title: "Cooked to order",
-    text: "Fresh, never reheated",
-    icon: LuChefHat,
-  },
-  {
-    title: "Cash on delivery",
-    text: "Pay when your food arrives",
-    icon: LuBanknote,
-  },
-  {
-    title: "1,000+ happy guests",
-    text: "Dine-in & delivery",
-    icon: LuSmile,
-  },
-];
+import { SERVICE_PROMISES as ITEMS } from "@/data/site-info";
 
 function PromiseCard({ item }) {
   const Icon = item.icon;

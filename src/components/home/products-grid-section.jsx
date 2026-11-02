@@ -26,7 +26,7 @@ function useIsMobile() {
   );
 }
 
-/** Home products: a plain grid that reveals more dishes on demand. */
+/** Home products: a plain grid that reveals more products on demand. */
 export function ProductsGridSection({
   products,
   title = "Products",
@@ -80,7 +80,7 @@ export function ProductsGridSection({
         >
           <ul
             ref={gridRef}
-            className="grid grid-cols-2 pb-1 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5"
+            className="grid grid-cols-2 pb-1 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4"
           >
             {shown.map((product, i) => {
               const isNew = i >= revealFrom;

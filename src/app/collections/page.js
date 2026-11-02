@@ -10,7 +10,7 @@ import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 export const metadata = {
   title: "Categories",
   description:
-    "Explore the ERP17 Restaurant menu — starters, mains, desserts, drinks, chef's specials and today's offers.",
+    "Shop Mukto Mart by category — power backup, mobile & IT, network & security, kitchen, best sellers and this week's offers.",
 };
 
 function SectionHeading({ eyebrow, title, children }) {
@@ -37,7 +37,7 @@ export default function CollectionsPage() {
     <div className="bg-[var(--surface)]">
       <section className="relative isolate overflow-hidden bg-[var(--primary)]">
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
+          src="https://images.pexels.com/photos/30047570/pexels-photo-30047570.jpeg?auto=compress&cs=tinysrgb&w=1600"
           alt=""
           priority
           sizes="100vw"
@@ -49,13 +49,13 @@ export default function CollectionsPage() {
         />
         <Container className="relative py-10 text-center sm:py-14">
           <p className="text-xs font-semibold uppercase tracking-[0.32em] text-[var(--secondary)]">
-            Browse the menu
+            Browse the shop
           </p>
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
             Categories
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-white/75 sm:text-base">
-            Pick a course, try what the chef recommends today, or catch an
+            Pick a category, check what&apos;s selling best, or catch an
             offer before it&apos;s gone.
           </p>
         </Container>
@@ -71,18 +71,18 @@ export default function CollectionsPage() {
       </Container>
 
       <Container className="py-8 sm:py-12">
-        <SectionHeading eyebrow="Browse the menu" title="All Categories">
-          Every course, the chef&apos;s specials, new dishes and today&apos;s
-          offers — pick where to start.
+        <SectionHeading eyebrow="Shop by type" title="All Categories">
+          Power, IT, network &amp; security and kitchen — plus best sellers,
+          new arrivals and this week&apos;s offers.
         </SectionHeading>
         <MenuCategoryGrid withCollections className="mt-8 sm:mt-10" />
       </Container>
 
       <div className="border-y border-stone-200 bg-[var(--background)]/60">
         <Container className="py-8 sm:py-12">
-          <SectionHeading eyebrow="Chef recommends" title="Specials & Offers">
-            Dishes the kitchen is proud of, new plates this week, and
-            favourites at a lighter price.
+          <SectionHeading eyebrow="Staff picks" title="Highlights & Offers">
+            Best sellers, new devices this week, and popular accessories at a
+            lower price.
           </SectionHeading>
           <MenuHighlightGrid className="mt-8 sm:mt-10" />
         </Container>

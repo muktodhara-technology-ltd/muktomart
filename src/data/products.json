@@ -1,342 +1,890 @@
 [
   {
     "id": "p1",
-    "slug": "crispy-chicken-samosa",
-    "name": "Crispy Chicken Samosa",
-    "description": "Golden pastry filled with spiced minced chicken, onion, and fresh coriander. Served with mint chutney.",
-    "price": 220,
-    "compareAtPrice": 280,
+    "slug": "router-mini-ups-12v",
+    "name": "Router Mini UPS, 12V",
+    "description": "Keeps your Wi-Fi router and ONU running for 4–6 hours during load shedding. 10,400mAh battery, plug-and-play.",
+    "price": 1850,
+    "compareAtPrice": 2200,
     "currency": "BDT",
-    "category": "starters",
-    "tags": ["new", "featured", "sale"],
-    "sizes": ["S", "M", "L"],
+    "category": "power",
+    "subcategory": "mini-ups",
+    "tags": [
+      "sale",
+      "featured"
+    ],
+    "sizes": [
+      "9V",
+      "12V"
+    ],
     "colors": [
-      { "name": "Mild", "hex": "#e8c39e" },
-      { "name": "Spicy", "hex": "#c45c26" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&q=80",
-      "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=900&q=80"
+      "https://images.pexels.com/photos/4072683/pexels-photo-4072683.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/16814788/pexels-photo-16814788.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p2",
-    "slug": "beef-seekh-kebab",
-    "name": "Beef Seekh Kebab",
-    "description": "Charcoal-grilled beef skewers with cumin, green chilli, and a squeeze of lemon.",
-    "price": 480,
+    "slug": "power-bank-20000mah-pd",
+    "name": "Power Bank 20,000mAh, PD Fast Charge",
+    "description": "22.5W fast charging with USB-C in/out — charges a phone 4–5 times.",
+    "price": 2450,
+    "compareAtPrice": 2900,
     "currency": "BDT",
-    "category": "starters",
-    "tags": ["featured"],
-    "sizes": ["S", "M", "L"],
+    "category": "power",
+    "subcategory": "power-banks",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "10,000mAh",
+      "20,000mAh"
+    ],
     "colors": [
-      { "name": "Classic", "hex": "#8b4513" },
-      { "name": "Hot", "hex": "#8b1e1e" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=900&q=80",
-      "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=900&q=80"
+      "https://images.pexels.com/photos/37475677/pexels-photo-37475677.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/16814788/pexels-photo-16814788.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p3",
-    "slug": "roasted-tomato-soup",
-    "name": "Roasted Tomato Soup",
-    "description": "Slow-roasted tomatoes blended with basil and cream. Finished with a garlic crouton.",
-    "price": 260,
+    "slug": "magnetic-power-bank-10000mah",
+    "name": "Magnetic Power Bank 10,000mAh",
+    "description": "Snaps onto the back of your phone for cable-free charging on the go.",
+    "price": 1990,
     "currency": "BDT",
-    "category": "starters",
-    "tags": ["new"],
-    "sizes": ["S", "M"],
+    "category": "power",
+    "subcategory": "power-banks",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "10,000mAh"
+    ],
     "colors": [
-      { "name": "Creamy", "hex": "#e07a5f" },
-      { "name": "Herb", "hex": "#6b8f71" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=900&q=80",
-      "https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=900&q=80"
+      "https://images.pexels.com/photos/16814788/pexels-photo-16814788.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/37475677/pexels-photo-37475677.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p4",
-    "slug": "garden-caesar-salad",
-    "name": "Garden Caesar Salad",
-    "description": "Crisp romaine, parmesan, and house Caesar dressing. Add grilled chicken on request.",
-    "price": 340,
+    "slug": "rechargeable-table-fan",
+    "name": "Rechargeable Table Fan, 12-inch",
+    "description": "Runs 6–8 hours on battery during load shedding, with 3 speeds and a USB charging port.",
+    "price": 3250,
+    "compareAtPrice": 3800,
     "currency": "BDT",
-    "category": "starters",
-    "tags": ["featured"],
-    "sizes": ["S", "M", "L"],
+    "category": "power",
+    "subcategory": "rechargeable-fans",
+    "tags": [
+      "new",
+      "sale"
+    ],
+    "sizes": [
+      "12-inch",
+      "16-inch"
+    ],
     "colors": [
-      { "name": "Garden", "hex": "#6b8f71" },
-      { "name": "Classic", "hex": "#c4a574" }
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      },
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1546793665-c74683f339c1?w=900&q=80",
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900&q=80"
+      "https://images.pexels.com/photos/3675622/pexels-photo-3675622.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1374448/pexels-photo-1374448.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p5",
-    "slug": "dhaka-kacchi-biryani",
-    "name": "Dhaka Kacchi Biryani",
-    "description": "Aged basmati layered with slow-cooked mutton, potato, and saffron. A full house plate.",
-    "price": 520,
-    "compareAtPrice": 620,
+    "slug": "gan-charger-65w",
+    "name": "GaN Charger 65W, 3-Port",
+    "description": "2×USB-C + 1×USB-A — one compact charger for laptop and phone.",
+    "price": 2990,
+    "compareAtPrice": 3500,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["featured", "sale"],
-    "sizes": ["S", "M", "L", "XL"],
+    "category": "mobile",
+    "subcategory": "chargers",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "65W",
+      "100W"
+    ],
     "colors": [
-      { "name": "Mutton", "hex": "#a67c52" },
-      { "name": "Chicken", "hex": "#d4a017" }
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=900&q=80",
-      "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=900&q=80"
+      "https://images.pexels.com/photos/4097206/pexels-photo-4097206.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p6",
-    "slug": "butter-chicken",
-    "name": "Butter Chicken",
-    "description": "Tandoor chicken in a tomato-butter gravy. Served with naan or steamed rice.",
-    "price": 460,
+    "slug": "clear-shockproof-case",
+    "name": "Clear Shockproof Phone Case",
+    "description": "Crystal-clear back with air-cushion corners — protects drops without hiding your phone.",
+    "price": 450,
+    "compareAtPrice": 600,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["new", "featured"],
-    "sizes": ["S", "M", "L"],
+    "category": "mobile",
+    "subcategory": "phone-cases",
+    "tags": [
+      "sale"
+    ],
+    "sizes": [
+      "iPhone",
+      "Samsung"
+    ],
     "colors": [
-      { "name": "Mild", "hex": "#e07a5f" },
-      { "name": "Medium", "hex": "#c45c26" }
+      {
+        "name": "Clear",
+        "hex": "#e8eef2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?w=900&q=80",
-      "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=900&q=80"
+      "https://images.pexels.com/photos/7742503/pexels-photo-7742503.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/18403791/pexels-photo-18403791.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p7",
-    "slug": "grilled-river-fish",
-    "name": "Grilled River Fish",
-    "description": "Whole fish marinated in mustard and turmeric, grilled and served with salad and lime.",
-    "price": 690,
+    "slug": "leather-back-cover",
+    "name": "Leather Back Cover with MagSafe",
+    "description": "Slim leather cover with built-in magnets for magnetic chargers and wallets.",
+    "price": 1250,
     "currency": "BDT",
-    "category": "mains",
-    "tags": [],
-    "sizes": ["M", "L"],
-    "colors": [{ "name": "Mustard", "hex": "#c4a035" }],
+    "category": "mobile",
+    "subcategory": "phone-cases",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "iPhone 14",
+      "iPhone 15"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "Brown",
+        "hex": "#6b4a32"
+      }
+    ],
     "images": [
-      "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=900&q=80",
-      "https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=900&q=80"
+      "https://images.pexels.com/photos/18403791/pexels-photo-18403791.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/7742503/pexels-photo-7742503.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p8",
-    "slug": "house-beef-burger",
-    "name": "House Beef Burger",
-    "description": "Smashed beef patty, cheddar, pickles, and house sauce on a toasted bun. Fries on the side.",
-    "price": 420,
+    "slug": "usb-c-hub-7-in-1",
+    "name": "USB-C Hub, 7-in-1",
+    "description": "4K HDMI, 3×USB, SD/microSD reader and 100W pass-through charging.",
+    "price": 2650,
+    "compareAtPrice": 3200,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["new"],
-    "sizes": ["S", "M", "L"],
+    "category": "it",
+    "subcategory": "hubs-adapters",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "7-in-1"
+    ],
     "colors": [
-      { "name": "Classic", "hex": "#5c3a21" },
-      { "name": "Cheese", "hex": "#f0c14b" }
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=80",
-      "https://images.unsplash.com/photo-1550547660-d9450f859349?w=900&q=80"
+      "https://images.pexels.com/photos/4195404/pexels-photo-4195404.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p9",
-    "slug": "wood-fired-margherita",
-    "name": "Wood-Fired Margherita",
-    "description": "San Marzano tomato, fresh mozzarella, and basil on a blistered crust.",
-    "price": 780,
+    "slug": "portable-ssd-512gb",
+    "name": "Portable SSD 512GB",
+    "description": "USB-C, up to 1,050MB/s — pocket-size backup for work files and photos.",
+    "price": 5900,
+    "compareAtPrice": 6800,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["featured"],
-    "sizes": ["M", "L", "XL"],
+    "category": "it",
+    "subcategory": "storage",
+    "tags": [
+      "sale"
+    ],
+    "sizes": [
+      "512GB",
+      "1TB"
+    ],
     "colors": [
-      { "name": "Classic", "hex": "#c44536" },
-      { "name": "Extra cheese", "hex": "#f5e6c8" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=80",
-      "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=900&q=80"
+      "https://images.pexels.com/photos/3361486/pexels-photo-3361486.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p10",
-    "slug": "chili-garlic-noodles",
-    "name": "Chili Garlic Noodles",
-    "description": "Wok-tossed egg noodles with vegetables, garlic, and a light soy glaze.",
-    "price": 360,
+    "slug": "aluminium-laptop-stand",
+    "name": "Aluminium Laptop Stand",
+    "description": "Six height levels, folds flat — better posture for long work hours.",
+    "price": 1450,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["new"],
-    "sizes": ["S", "M", "L"],
+    "category": "it",
+    "subcategory": "laptop-accessories",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "Standard"
+    ],
     "colors": [
-      { "name": "Veg", "hex": "#6b8f71" },
-      { "name": "Chicken", "hex": "#d4a574" }
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=900&q=80",
-      "https://images.unsplash.com/photo-1552611052-33e04de081de?w=900&q=80"
+      "https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/4195404/pexels-photo-4195404.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p11",
-    "slug": "molten-chocolate-cake",
-    "name": "Molten Chocolate Cake",
-    "description": "Warm chocolate cake with a liquid centre. Served with vanilla ice cream.",
-    "price": 320,
-    "compareAtPrice": 380,
+    "slug": "mechanical-keyboard-75",
+    "name": "Mechanical Keyboard, 75% Wireless",
+    "description": "Hot-swappable switches, Bluetooth + 2.4GHz + USB-C, and a 4,000mAh battery.",
+    "price": 5450,
+    "compareAtPrice": 6200,
     "currency": "BDT",
-    "category": "desserts",
-    "tags": ["featured", "sale"],
-    "sizes": ["S", "M"],
+    "category": "it",
+    "subcategory": "keyboards-mice",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "Brown switch",
+      "Red switch"
+    ],
     "colors": [
-      { "name": "Dark", "hex": "#3d2314" },
-      { "name": "Milk", "hex": "#8b5a2b" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=900&q=80",
-      "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900&q=80"
+      "https://images.pexels.com/photos/19304049/pexels-photo-19304049.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1714205/pexels-photo-1714205.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p12",
-    "slug": "mango-kulfi",
-    "name": "Mango Kulfi",
-    "description": "Dense frozen mango dessert with pistachio and a cardamom finish.",
-    "price": 180,
+    "slug": "wireless-keyboard-mouse",
+    "name": "Wireless Keyboard & Mouse Combo",
+    "description": "Quiet keys and a silent-click mouse on one USB receiver — for home and office desks.",
+    "price": 1850,
+    "compareAtPrice": 2200,
     "currency": "BDT",
-    "category": "desserts",
-    "tags": ["new"],
-    "sizes": ["S", "M"],
-    "colors": [{ "name": "Mango", "hex": "#f4a261" }],
+    "category": "it",
+    "subcategory": "keyboards-mice",
+    "tags": [
+      "sale"
+    ],
+    "sizes": [
+      "Standard"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
+    ],
     "images": [
-      "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900&q=80",
-      "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=900&q=80"
+      "https://images.pexels.com/photos/6937936/pexels-photo-6937936.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1714205/pexels-photo-1714205.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p13",
-    "slug": "baked-cheesecake",
-    "name": "Baked Cheesecake",
-    "description": "New York-style cheesecake with a biscuit base and a light berry compote.",
-    "price": 340,
+    "slug": "wireless-earbuds-anc",
+    "name": "Wireless Earbuds, Noise Cancelling",
+    "description": "Bluetooth 5.3, active noise cancelling and 30 hours with the case.",
+    "price": 2250,
+    "compareAtPrice": 2800,
     "currency": "BDT",
-    "category": "desserts",
-    "tags": ["featured"],
-    "sizes": ["S", "M", "L"],
+    "category": "audio",
+    "subcategory": "earbuds",
+    "tags": [
+      "new",
+      "sale"
+    ],
+    "sizes": [
+      "Standard",
+      "Pro"
+    ],
     "colors": [
-      { "name": "Plain", "hex": "#f3e6c8" },
-      { "name": "Berry", "hex": "#9b2335" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1533134486753-c833f0ed4866?w=900&q=80",
-      "https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=900&q=80"
+      "https://images.pexels.com/photos/7417547/pexels-photo-7417547.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p14",
-    "slug": "masala-chai",
-    "name": "Masala Chai",
-    "description": "Strong milk tea simmered with cardamom, ginger, and clove.",
-    "price": 80,
+    "slug": "over-ear-headphones-anc",
+    "name": "Over-Ear Headphones, Noise Cancelling",
+    "description": "40-hour battery, active noise cancelling and a foldable design for travel.",
+    "price": 4950,
+    "compareAtPrice": 5800,
     "currency": "BDT",
-    "category": "beverages",
-    "tags": ["featured"],
-    "sizes": ["S", "M"],
+    "category": "audio",
+    "subcategory": "headphones",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "Standard"
+    ],
     "colors": [
-      { "name": "Regular", "hex": "#c4a574" },
-      { "name": "Less sugar", "hex": "#d8c3a5" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=900&q=80",
-      "https://images.unsplash.com/photo-1564890369478-c89ca6d9cde9?w=900&q=80"
+      "https://images.pexels.com/photos/3945667/pexels-photo-3945667.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1649771/pexels-photo-1649771.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p15",
-    "slug": "mango-lassi",
-    "name": "Mango Lassi",
-    "description": "Chilled yogurt blended with ripe mango. Sweet, thick, and refreshing.",
-    "price": 160,
+    "slug": "portable-bluetooth-speaker",
+    "name": "Portable Bluetooth Speaker 20W",
+    "description": "Deep bass, IPX7 waterproof and 15 hours of play on a single charge.",
+    "price": 3650,
+    "compareAtPrice": 4200,
     "currency": "BDT",
-    "category": "beverages",
-    "tags": ["new", "featured"],
-    "sizes": ["S", "M", "L"],
+    "category": "audio",
+    "subcategory": "speakers",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "20W",
+      "40W"
+    ],
     "colors": [
-      { "name": "Sweet", "hex": "#f4a261" },
-      { "name": "Salted", "hex": "#e9c46a" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?w=900&q=80",
-      "https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=900&q=80"
+      "https://images.pexels.com/photos/31683433/pexels-photo-31683433.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/880874/pexels-photo-880874.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p16",
-    "slug": "iced-americano",
-    "name": "Iced Americano",
-    "description": "Double espresso poured over ice. Clean, bitter, and cold.",
-    "price": 180,
+    "slug": "shower-speaker-mini",
+    "name": "Mini Shower Speaker",
+    "description": "Suction-cup speaker with waterproof buttons — music and calls in the bathroom.",
+    "price": 950,
     "currency": "BDT",
-    "category": "beverages",
-    "tags": [],
-    "sizes": ["S", "M", "L"],
+    "category": "audio",
+    "subcategory": "speakers",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "Standard"
+    ],
     "colors": [
-      { "name": "Black", "hex": "#3d2b1f" },
-      { "name": "With milk", "hex": "#d7ccc8" }
+      {
+        "name": "Pink",
+        "hex": "#e0457b"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=900&q=80",
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=80"
+      "https://images.pexels.com/photos/374067/pexels-photo-374067.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/880874/pexels-photo-880874.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p17",
-    "slug": "fresh-lemonade",
-    "name": "Fresh Lemonade",
-    "description": "Pressed lemon, mint, and a touch of sugar over crushed ice.",
-    "price": 140,
-    "compareAtPrice": 180,
+    "slug": "dual-band-wifi-router",
+    "name": "Dual-Band Gigabit Wi-Fi Router",
+    "description": "AC1200 with 4 antennas — strong signal across a full flat. Installation available.",
+    "price": 3450,
+    "compareAtPrice": 3990,
     "currency": "BDT",
-    "category": "beverages",
-    "tags": ["sale", "new"],
-    "sizes": ["S", "M", "L"],
+    "category": "net",
+    "subcategory": "routers",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "AC1200",
+      "AX1800"
+    ],
     "colors": [
-      { "name": "Classic", "hex": "#f4e04d" },
-      { "name": "Mint", "hex": "#6b8f71" }
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=900&q=80",
-      "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=900&q=80"
+      "https://images.pexels.com/photos/28348054/pexels-photo-28348054.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/10143239/pexels-photo-10143239.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   },
   {
     "id": "p18",
-    "slug": "tandoori-chicken",
-    "name": "Tandoori Chicken",
-    "description": "Yogurt-marinated chicken roasted until the edges char. Served with onion salad.",
-    "price": 540,
+    "slug": "outdoor-wifi-camera-2k",
+    "name": "Outdoor Wi-Fi Camera, 2K",
+    "description": "Night vision, motion alerts and live view on your phone. Technician setup available.",
+    "price": 4200,
+    "compareAtPrice": 4800,
     "currency": "BDT",
-    "category": "mains",
-    "tags": ["featured"],
-    "sizes": ["M", "L"],
+    "category": "net",
+    "subcategory": "security-cameras",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "2K",
+      "4K"
+    ],
     "colors": [
-      { "name": "Half", "hex": "#c45c26" },
-      { "name": "Full", "hex": "#8b1e1e" }
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
     ],
     "images": [
-      "https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=900&q=80",
-      "https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=900&q=80"
+      "https://images.pexels.com/photos/5589597/pexels-photo-5589597.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/10143239/pexels-photo-10143239.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p19",
+    "slug": "indoor-wifi-camera-360",
+    "name": "Indoor Wi-Fi Camera, 360°",
+    "description": "Pan and tilt, two-way talk and microSD recording — watch your shop or home.",
+    "price": 2850,
+    "currency": "BDT",
+    "category": "net",
+    "subcategory": "security-cameras",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "1080p",
+      "2K"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/10143239/pexels-photo-10143239.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/5589597/pexels-photo-5589597.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p20",
+    "slug": "smart-wifi-bulb-rgb",
+    "name": "Smart Wi-Fi Bulb, RGB 12W",
+    "description": "16 million colours and warm-to-cool white, controlled from your phone or by voice.",
+    "price": 850,
+    "compareAtPrice": 1050,
+    "currency": "BDT",
+    "category": "smart",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "9W",
+      "12W"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/1393363/pexels-photo-1393363.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/22610370/pexels-photo-22610370.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p21",
+    "slug": "smart-plug-16a",
+    "name": "Smart Plug 16A with Energy Monitor",
+    "description": "Switch any appliance from your phone, set schedules and track power usage.",
+    "price": 1350,
+    "currency": "BDT",
+    "category": "smart",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "10A",
+      "16A"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/4148576/pexels-photo-4148576.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/28117696/pexels-photo-28117696.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p22",
+    "slug": "digital-air-fryer-4-5l",
+    "name": "Digital Air Fryer 4.5L",
+    "description": "1500W with 8 presets — crispy results with almost no oil in 15–20 minutes.",
+    "price": 7950,
+    "compareAtPrice": 9500,
+    "currency": "BDT",
+    "category": "kitchen",
+    "subcategory": "air-fryers",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "4.5L",
+      "6L"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      },
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/29461935/pexels-photo-29461935.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/15206538/pexels-photo-15206538.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p23",
+    "slug": "electric-kettle-1-8l",
+    "name": "Stainless Electric Kettle 1.8L",
+    "description": "1500W with auto cut-off and boil-dry protection.",
+    "price": 1650,
+    "compareAtPrice": 1950,
+    "currency": "BDT",
+    "category": "kitchen",
+    "subcategory": "kettles",
+    "tags": [
+      "new",
+      "sale"
+    ],
+    "sizes": [
+      "1.8L"
+    ],
+    "colors": [
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/6508341/pexels-photo-6508341.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/15206538/pexels-photo-15206538.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p24",
+    "slug": "kitchen-blender-1-5l",
+    "name": "Kitchen Blender 1.5L, 800W",
+    "description": "Glass jar, 3 speeds plus pulse — for juice, chutney and grinding spices.",
+    "price": 3950,
+    "compareAtPrice": 4600,
+    "currency": "BDT",
+    "category": "kitchen",
+    "subcategory": "blenders",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "1.5L"
+    ],
+    "colors": [
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/6824660/pexels-photo-6824660.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/12689255/pexels-photo-12689255.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p25",
+    "slug": "personal-smoothie-blender",
+    "name": "Personal Smoothie Blender",
+    "description": "Blend straight into a 600ml travel bottle — smoothies and shakes in 30 seconds.",
+    "price": 2450,
+    "currency": "BDT",
+    "category": "kitchen",
+    "subcategory": "blenders",
+    "tags": [
+      "new"
+    ],
+    "sizes": [
+      "600ml"
+    ],
+    "colors": [
+      {
+        "name": "Cream",
+        "hex": "#efe6d2"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/7460165/pexels-photo-7460165.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/30946790/pexels-photo-30946790.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p26",
+    "slug": "ceramic-dinner-set-32",
+    "name": "Ceramic Dinner Set, 32 Piece",
+    "description": "Service for six, microwave safe. Free gift wrap — breakage on delivery is replaced.",
+    "price": 8500,
+    "compareAtPrice": 10200,
+    "currency": "BDT",
+    "category": "crockery",
+    "subcategory": "dinnerware",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "32 pieces"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#f4f4f2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/7180611/pexels-photo-7180611.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/4992827/pexels-photo-4992827.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p27",
+    "slug": "vacuum-flask-1l",
+    "name": "Vacuum Flask 1L",
+    "description": "Keeps drinks hot for 12 hours and cold for 24 — for office and travel.",
+    "price": 1150,
+    "compareAtPrice": 1400,
+    "currency": "BDT",
+    "category": "crockery",
+    "subcategory": "drinkware",
+    "tags": [
+      "new",
+      "sale"
+    ],
+    "sizes": [
+      "1L"
+    ],
+    "colors": [
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      },
+      {
+        "name": "Black",
+        "hex": "#1f2328"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/7879977/pexels-photo-7879977.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/15206538/pexels-photo-15206538.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p28",
+    "slug": "glass-coffee-mug-set",
+    "name": "Glass Coffee Mug Set, 6 Pieces",
+    "description": "Heat-resistant borosilicate glass mugs for tea, coffee and cold drinks.",
+    "price": 1250,
+    "compareAtPrice": 1500,
+    "currency": "BDT",
+    "category": "crockery",
+    "subcategory": "drinkware",
+    "tags": [
+      "sale"
+    ],
+    "sizes": [
+      "6 pieces"
+    ],
+    "colors": [
+      {
+        "name": "Clear",
+        "hex": "#e8eef2"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/374782/pexels-photo-374782.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/18279595/pexels-photo-18279595.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ]
+  },
+  {
+    "id": "p29",
+    "slug": "stainless-cutlery-set-24",
+    "name": "Stainless Steel Cutlery Set, 24 Pieces",
+    "description": "Spoons, forks and knives for six in rust-free 18/10 stainless steel.",
+    "price": 1950,
+    "compareAtPrice": 2400,
+    "currency": "BDT",
+    "category": "crockery",
+    "subcategory": "cutlery",
+    "tags": [
+      "featured",
+      "sale"
+    ],
+    "sizes": [
+      "24 pieces"
+    ],
+    "colors": [
+      {
+        "name": "Silver",
+        "hex": "#c9ccd1"
+      }
+    ],
+    "images": [
+      "https://images.pexels.com/photos/269257/pexels-photo-269257.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/7180611/pexels-photo-7180611.jpeg?auto=compress&cs=tinysrgb&w=900"
     ]
   }
 ]

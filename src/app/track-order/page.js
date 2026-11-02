@@ -2,13 +2,16 @@ import Link from "next/link";
 import { LuPhone } from "react-icons/lu";
 import { Container } from "@/components/layout/container";
 import { TrackOrderForm } from "@/components/order/track-order-form";
+import { loadStore } from "@/lib/api/server";
 
 export const metadata = {
   title: "Track Order",
-  description: "Track your ERP17 Restaurant order live — from our kitchen to your door.",
+  description: "Track your order from our store to your door.",
 };
 
-export default function TrackOrderPage() {
+export default async function TrackOrderPage() {
+  const { settings, pages } = await loadStore();
+  const hasDeliveryPage = pages.includes("/shipping-policy");
   return (
     <div className="bg-[var(--surface)]">
       <section className="relative overflow-hidden bg-[var(--primary)]">
@@ -25,10 +28,10 @@ export default function TrackOrderPage() {
             Track Order
           </p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold text-white sm:text-5xl">
-            Where&apos;s my food?
+            Where&apos;s my order?
           </h1>
           <p className="mt-2 text-base text-white/80">
-            Follow your order live — from our kitchen to your door.
+            Follow your order from our store to your door.
           </p>
         </Container>
       </section>
@@ -39,19 +42,27 @@ export default function TrackOrderPage() {
 
           <p className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-stone-200 pt-6 text-base text-stone-600">
             <span>Need help with your order?</span>
-            <a
-              href="tel:+8801786493740"
-              className="inline-flex items-center gap-1.5 font-semibold text-[var(--primary)]"
-            >
-              <LuPhone className="h-4 w-4" aria-hidden />
-              +88017 86 493 740
-            </a>
-            <span className="text-stone-300" aria-hidden>
-              ·
-            </span>
-            <Link href="/shipping-policy" className="font-semibold text-[var(--primary)]">
-              Delivery policy
-            </Link>
+            {settings.phone ? (
+              <>
+                <a
+                  href={settings.phoneHref}
+                  className="inline-flex items-center gap-1.5 font-semibold text-[var(--primary)]"
+                >
+                  <LuPhone className="h-4 w-4" aria-hidden />
+                  {settings.phone}
+                </a>
+                {hasDeliveryPage ? (
+                  <span className="text-stone-300" aria-hidden>
+                    ·
+                  </span>
+                ) : null}
+              </>
+            ) : null}
+            {hasDeliveryPage ? (
+              <Link href="/shipping-policy" className="font-semibold text-[var(--primary)]">
+                Delivery policy
+              </Link>
+            ) : null}
           </p>
         </div>
       </Container>

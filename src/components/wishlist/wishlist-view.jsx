@@ -5,10 +5,11 @@ import { LuHeart } from "react-icons/lu";
 import { Container } from "@/components/layout/container";
 import { ProductCard, ProductCardSkeleton } from "@/components/product/product-card";
 import { useWishlist } from "@/contexts/wishlist-context";
-import { getProductBySlug } from "@/lib/products";
+import { useStore } from "@/contexts/store-context";
 
 export function WishlistView() {
   const { items, ready } = useWishlist();
+  const { getProductBySlug } = useStore();
   const products = items
     .map((item) => getProductBySlug(item.slug))
     .filter(Boolean);
@@ -33,15 +34,15 @@ export function WishlistView() {
           </h1>
           <p className="mt-2 text-base text-white/80">
             {ready && products.length > 0
-              ? `${products.length} ${products.length === 1 ? "dish" : "dishes"} saved — add them to your order anytime.`
-              : "Dishes you save with the heart button show up here."}
+              ? `${products.length} ${products.length === 1 ? "item" : "items"} saved — add them to your cart anytime.`
+              : "Products you save with the heart button show up here."}
           </p>
         </Container>
       </section>
 
       <Container className="py-8 sm:py-10">
         {!ready ? (
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: 5 }).map((_, i) => (
               <li key={i}>
                 <ProductCardSkeleton />
@@ -57,17 +58,17 @@ export function WishlistView() {
               No favourites yet
             </h2>
             <p className="mt-2 text-base text-stone-500">
-              Tap the heart on any dish to save it here for later.
+              Tap the heart on any product to save it here for later.
             </p>
             <Link
               href="/shop"
               className="mt-6 rounded-full bg-[var(--primary)] px-7 py-3 text-base font-semibold text-white"
             >
-              Browse menu
+              Browse shop
             </Link>
           </div>
         ) : (
-          <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+          <ul className="grid grid-cols-2 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
               <li key={product.id}>
                 <ProductCard product={product} />

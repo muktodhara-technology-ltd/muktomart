@@ -1,16 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { LuCalendarCheck, LuCircleCheck, LuMessageSquare } from "react-icons/lu";
+import { LuCircleCheck, LuMessageSquare, LuWrench } from "react-icons/lu";
+import { BOOKING_TIMES as TIMES } from "@/data/site-info";
 
 const TABS = [
-  { id: "booking", label: "Book a Table", icon: LuCalendarCheck },
+  { id: "booking", label: "Request Installation", icon: LuWrench },
   { id: "message", label: "Send a Message", icon: LuMessageSquare },
-];
-
-const TIMES = [
-  "12:00 PM", "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM",
-  "6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM", "10:00 PM",
 ];
 
 const inputClass =
@@ -37,7 +33,7 @@ export function ContactForm() {
 
   return (
     <div>
-      <div className="flex gap-6 border-b border-stone-200">
+      <div className="flex gap-5 overflow-x-auto border-b border-stone-200 [scrollbar-width:none] sm:gap-6">
         {TABS.map(({ id, label, icon: Icon }) => (
           <button
             key={id}
@@ -47,7 +43,7 @@ export function ContactForm() {
               setSent(null);
             }}
             aria-pressed={tab === id}
-            className={`-mb-px inline-flex items-center gap-2 rounded-none border-b-2 pb-3 text-base font-semibold transition-colors ${
+            className={`-mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-none border-b-2 pb-3 text-[15px] font-semibold sm:text-base transition-colors ${
               tab === id
                 ? "border-[var(--primary)] text-[var(--primary)]"
                 : "border-transparent text-stone-500 hover:text-stone-800"
@@ -64,7 +60,7 @@ export function ContactForm() {
           <LuCircleCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden />
           <p className="text-sm sm:text-base">
             {sent === "booking"
-              ? "Thank you! We've received your booking request and will call you shortly to confirm your table."
+              ? "Thank you! We've received your installation request and will call you shortly to confirm the visit."
               : "Thank you! Your message has been sent. We usually reply within a few hours."}
           </p>
         </div>
@@ -89,7 +85,7 @@ export function ContactForm() {
         {tab === "booking" ? (
           <>
             <div className="grid gap-5 sm:grid-cols-3">
-              <Field label="Date">
+              <Field label="Preferred date">
                 <input name="date" type="date" required className={inputClass} />
               </Field>
               <Field label="Time">
@@ -102,22 +98,19 @@ export function ContactForm() {
                   ))}
                 </select>
               </Field>
-              <Field label="Guests">
-                <select name="guests" defaultValue="2" className={inputClass}>
-                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === 1 ? "guest" : "guests"}
-                    </option>
-                  ))}
-                  <option value="13+">13+ (party)</option>
+              <Field label="Device">
+                <select name="device" defaultValue="camera" className={inputClass}>
+                  <option value="camera">Wi-Fi / CCTV camera</option>
+                  <option value="lock">Smart door lock</option>
+                  <option value="router">Wi-Fi router / mesh</option>
                 </select>
               </Field>
             </div>
-            <Field label="Special request (optional)">
+            <Field label="Address / notes (optional)">
               <textarea
                 name="note"
                 rows={3}
-                placeholder="Birthday, family area, high chair…"
+                placeholder="Area, floor, gate code…"
                 className={inputClass}
               />
             </Field>
@@ -138,7 +131,7 @@ export function ContactForm() {
                 name="message"
                 rows={5}
                 required
-                placeholder="How can we help? Orders, catering, feedback…"
+                placeholder="How can we help? Orders, warranty, bulk purchase…"
                 className={inputClass}
               />
             </Field>
@@ -149,7 +142,7 @@ export function ContactForm() {
           type="submit"
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-6 py-3.5 text-base font-semibold text-white sm:w-auto sm:px-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)]"
         >
-          {tab === "booking" ? "Request booking" : "Send message"}
+          {tab === "booking" ? "Request visit" : "Send message"}
         </button>
       </form>
     </div>

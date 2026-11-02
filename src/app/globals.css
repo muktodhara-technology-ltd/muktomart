@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  /* Palette: tomato red + saffron + cream + charcoal */
-  --background: #fdebd0;
-  --foreground: #241e1b;
-  --accent: #a51e22;
-  --primary: #a51e22;
-  --primary-dark: #7f1519;
-  --secondary: #f5b54a;
-  --secondary-light: #f8c76f;
-  /* Saffron dark enough for small text on cream */
-  --secondary-dark: #9a5b0c;
-  --ink: #241e1b;
+  /* Palette (MuktoMart design): burnt orange + teal + light grey + slate ink */
+  --background: #f5f6f3;
+  --foreground: #14212b;
+  --accent: #c2410c;
+  --primary: #c2410c;
+  --primary-dark: #9a3412;
+  --secondary: #f8d2b4;
+  --secondary-light: #fbe3d0;
+  /* Teal dark enough for small text on light grey */
+  --secondary-dark: #0f5f59;
+  --ink: #14212b;
   --icon-button-bg: rgba(255, 255, 255, 0.1);
-  --surface: #fff8ef;
+  --surface: #f5f6f3;
   --surface-elevated: #ffffff;
 }
 
@@ -21,21 +21,15 @@
    1440px so large monitors look exactly like a regular desktop (centred). */
 .erp17-container {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1280px;
   margin-inline: auto;
   box-sizing: border-box;
-  padding-inline: 0.75rem;
+  padding-inline: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 641px) {
   .erp17-container {
     padding-inline: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .erp17-container {
-    padding-inline: 10rem;
   }
 }
 
@@ -66,8 +60,8 @@
   --color-primary: var(--primary);
   --color-accent: var(--accent);
   --color-icon-btn: var(--icon-button-bg);
-  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anek-bangla), var(--font-hind-siliguri), ui-sans-serif, system-ui, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -158,7 +152,7 @@ button:not([class*="rounded-"]) {
     left: 0;
     right: 0;
     top: 100%;
-    height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    height: calc(5rem + env(safe-area-inset-bottom, 0px));
     background-color: var(--ink);
     pointer-events: none;
   }

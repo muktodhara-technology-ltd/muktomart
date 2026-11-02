@@ -5,16 +5,16 @@ import { ProductsCatalog } from "@/components/product/products-catalog";
 import { ProductCardSkeleton } from "@/components/product/product-card";
 import { Container } from "@/components/layout/container";
 import { getShopEdit } from "@/data/shop-edits";
-import { getProducts } from "@/lib/products";
+import { loadStore } from "@/lib/api/server";
 
 export const metadata = {
   title: "Shop",
-  description: "Browse the full ERP17 Restaurant menu.",
+  description: "Browse genuine accessories at Mukto Mart.",
 };
 
 function CatalogFallback() {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4">
       {Array.from({ length: 8 }).map((_, i) => (
         <li key={i}>
           <ProductCardSkeleton />
@@ -79,11 +79,10 @@ export default async function ShopPage({ searchParams }) {
   const editParam =
     typeof raw === "string" ? raw : Array.isArray(raw) ? raw[0] : "";
   const trimmed = editParam?.trim() ?? "";
-  if (trimmed && getShopEdit(trimmed)) {
+  const { products, categories } = await loadStore();
+  if (trimmed && getShopEdit(trimmed, categories)) {
     redirect(`/collections/${encodeURIComponent(trimmed)}`);
   }
-
-  const products = getProducts();
 
   return (
     <Container className="py-8 sm:py-10">

@@ -1,43 +1,54 @@
-import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri } from "next/font/google";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { Providers } from "@/components/providers";
+import { loadStore } from "@/lib/api/server";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const anekBangla = Anek_Bangla({
+  variable: "--font-anek-bangla",
   subsets: ["latin"],
+  weight: ["500", "700", "800"],
   display: "swap",
 });
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const hindSiliguri = Hind_Siliguri({
+  variable: "--font-hind-siliguri",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-export const metadata = {
-  metadataBase: new URL("https://erp17restaurant.example.com"),
-  title: {
-    default: "ERP17 Restaurant — Halishahar, Chittagong",
-    template: "%s | ERP17 Restaurant",
-  },
-  description:
-    "Starters, mains, desserts and drinks from the ERP17 Restaurant kitchen in Halishahar, Chittagong. Order online or book a table.",
-};
+// Store data and API location are read per request, so one build serves local and live.
+export const dynamic = "force-dynamic";
 
-export default function RootLayout({ children }) {
+export async function generateMetadata() {
+  const { settings } = await loadStore();
+  const name = settings.storeName;
+  return {
+    metadataBase: new URL("https://muktomart.com"),
+    title: {
+      default: settings.metaTitle || name,
+      template: `%s | ${name}`,
+    },
+    description: settings.metaDescription || undefined,
+    icons: settings.favicon ? { icon: settings.favicon } : undefined,
+  };
+}
+
+export default async function RootLayout({ children }) {
+  const store = await loadStore();
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${dmSans.variable} h-full antialiased`}
+      className={`${anekBangla.variable} ${hindSiliguri.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body
-        className="flex min-h-full flex-col bg-[var(--surface)] text-stone-900 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:pb-0"
+        className="flex min-h-full flex-col bg-[var(--surface)] text-stone-900 pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-0"
         suppressHydrationWarning
       >
-        <Providers>
+        <Providers store={store}>
           <SiteHeader />
           <main className="flex flex-1 flex-col">{children}</main>
           <SiteFooter />

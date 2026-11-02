@@ -2,37 +2,41 @@ import Link from "next/link";
 import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Container } from "@/components/layout/container";
+import { loadStore } from "@/lib/api/server";
 
 export const metadata = {
   title: "Contact Us",
   description:
-    "Book a table, ask about an order or get in touch with ERP17 Restaurant in Halishahar, Chittagong.",
+    "Contact us, ask about an order or get in touch with our store.",
 };
 
-const INFO = [
-  {
-    title: "Phone",
-    icon: LuPhone,
-    lines: ["+88017 86 493 740"],
-    href: "tel:+8801786493740",
-  },
-  {
-    title: "Email",
-    icon: LuMail,
-    lines: ["support@erp17restaurant.com"],
-    href: "mailto:support@erp17restaurant.com",
-  },
-  {
-    title: "Address",
-    icon: LuMapPin,
-    lines: ["House #1/A, Road #6, K Block", "Halishahar, Chittagong-4216"],
-  },
-  {
-    title: "Opening hours",
-    icon: LuClock,
-    lines: ["Sat – Thu: 12 PM – 11 PM", "Friday: 2:30 PM – 11:30 PM"],
-  },
-];
+/** Contact cards from ERP → Ecommerce settings; empty ones are left out. */
+function contactInfo(settings) {
+  return [
+    settings.phone && {
+      title: "Phone",
+      icon: LuPhone,
+      lines: [settings.phone],
+      href: settings.phoneHref,
+    },
+    settings.email && {
+      title: "Email",
+      icon: LuMail,
+      lines: [settings.email],
+      href: `mailto:${settings.email}`,
+    },
+    settings.addressLines.length > 0 && {
+      title: "Address",
+      icon: LuMapPin,
+      lines: settings.addressLines,
+    },
+    {
+      title: "Opening hours",
+      icon: LuClock,
+      lines: ["Every day: 10 AM – 9 PM", "Friday included"],
+    },
+  ].filter(Boolean);
+}
 
 const SOCIAL = [
   {
@@ -49,7 +53,10 @@ const SOCIAL = [
   },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { settings } = await loadStore();
+  const INFO = contactInfo(settings);
+  const mapQuery = encodeURIComponent(settings.addressLines.join(", "));
   return (
     <div className="bg-[var(--surface)]">
       <section className="bg-[var(--primary)]">
@@ -65,7 +72,7 @@ export default function ContactPage() {
             Contact Us
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Book a table, ask about an order or just say hello.
+            Contact us, ask about an order or just say hello.
           </p>
         </Container>
       </section>
@@ -137,7 +144,7 @@ export default function ContactPage() {
               How can we help?
             </h2>
             <p className="mt-2 mb-6 text-base text-stone-600">
-              Reserve a table or send us a message — we&apos;ll get back to you
+              Request installation or send us a message — we&apos;ll get back to you
               quickly.
             </p>
             <ContactForm />
@@ -145,24 +152,26 @@ export default function ContactPage() {
         </div>
 
         {/* Map */}
-        <div className="relative mx-auto mt-8 max-w-6xl overflow-hidden rounded-3xl bg-stone-200 shadow-sm">
-          <iframe
-            title="ERP17 Restaurant location"
-            src="https://www.google.com/maps?q=K%20Block%2C%20Halishahar%2C%20Chittagong&output=embed"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-80 w-full sm:h-96"
-          />
-          <a
-            href="https://www.google.com/maps/search/?api=1&query=K%20Block%2C%20Halishahar%2C%20Chittagong"
-            target="_blank"
-            rel="noreferrer"
-            className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white shadow-lg"
-          >
-            <LuMapPin className="h-4 w-4" aria-hidden />
-            Get directions
-          </a>
-        </div>
+        {mapQuery ? (
+          <div className="relative mx-auto mt-8 max-w-6xl overflow-hidden rounded-3xl bg-stone-200 shadow-sm">
+            <iframe
+              title={`${settings.storeName} location`}
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="h-80 w-full sm:h-96"
+            />
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`}
+              target="_blank"
+              rel="noreferrer"
+              className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-5 py-3 text-sm font-semibold text-white shadow-lg"
+            >
+              <LuMapPin className="h-4 w-4" aria-hidden />
+              Get directions
+            </a>
+          </div>
+        ) : null}
       </Container>
     </div>
   );

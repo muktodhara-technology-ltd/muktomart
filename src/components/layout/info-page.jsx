@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Container } from "@/components/layout/container";
+import { useStore } from "@/contexts/store-context";
 
 const LINKS = [
   { href: "/exchange-refund", label: "Refund & Replacement" },
@@ -24,6 +25,7 @@ export function InfoSection({ title, children }) {
 }
 
 export function InfoPage({ title, intro, updated = "1 October 2026", children }) {
+  const { settings, hasPage } = useStore();
   const pathname = usePathname();
   const activeTabRef = useRef(null);
 
@@ -61,7 +63,7 @@ export function InfoPage({ title, intro, updated = "1 October 2026", children })
       >
         <Container>
           <ul className="-mx-3 flex gap-2 overflow-x-auto px-3 py-3 scrollbar-none sm:justify-center">
-            {LINKS.map((item) => {
+            {LINKS.filter((item) => hasPage(item.href)).map((item) => {
               const active = pathname === item.href;
               return (
                 <li
@@ -91,17 +93,23 @@ export function InfoPage({ title, intro, updated = "1 October 2026", children })
         <article className="mx-auto max-w-3xl rounded-3xl border border-stone-200 bg-white p-6 text-sm leading-relaxed text-stone-700 sm:p-10 sm:text-base [&_li]:marker:text-[var(--primary)] [&_strong]:font-semibold [&_strong]:text-stone-900">
           {children}
           <p className="mt-10 border-t border-stone-100 pt-5 text-xs text-stone-400">
-            Last updated: {updated}. Questions? Call{" "}
-            <a href="tel:+8801786493740" className="text-[var(--primary)]">
-              +88017 86 493 740
-            </a>{" "}
-            or email{" "}
-            <a
-              href="mailto:support@erp17restaurant.com"
-              className="text-[var(--primary)]"
-            >
-              support@erp17restaurant.com
-            </a>
+            Last updated: {updated}.
+            {settings.phone ? (
+              <>
+                {" "}Questions? Call{" "}
+                <a href={settings.phoneHref} className="text-[var(--primary)]">
+                  {settings.phone}
+                </a>
+              </>
+            ) : null}
+            {settings.email ? (
+              <>
+                {settings.phone ? " or email " : " Questions? Email "}
+                <a href={`mailto:${settings.email}`} className="text-[var(--primary)]">
+                  {settings.email}
+                </a>
+              </>
+            ) : null}
             .
           </p>
         </article>

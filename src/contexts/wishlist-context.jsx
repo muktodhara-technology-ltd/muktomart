@@ -8,12 +8,22 @@ import {
   useMemo,
   useState,
 } from "react";
+import { useStore } from "@/contexts/store-context";
 
 const STORAGE_KEY = "erp17-wishlist";
 
 const WishlistContext = createContext(null);
 
+/** Saved lines whose product the store no longer sells (or older demo data) are dropped. */
+function onlyStoreProducts(saved, products) {
+  if (!Array.isArray(saved)) return [];
+  if (products.length === 0) return saved; // API unavailable: keep, don't wipe.
+  const known = new Set(products.map((p) => p.id));
+  return saved.filter((line) => known.has(line.productId));
+}
+
 export function WishlistProvider({ children }) {
+  const { products } = useStore();
   const [items, setItems] = useState([]);
   const [ready, setReady] = useState(false);
 
@@ -21,13 +31,13 @@ export function WishlistProvider({ children }) {
     /* eslint-disable react-hooks/set-state-in-effect -- one-time rehydrate */
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      if (raw) setItems(onlyStoreProducts(JSON.parse(raw), products));
     } catch {
       /* ignore */
     }
     setReady(true);
     /* eslint-enable react-hooks/set-state-in-effect */
-  }, []);
+  }, [products]);
 
   useEffect(() => {
     if (!ready) return;

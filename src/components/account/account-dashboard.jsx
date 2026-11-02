@@ -24,8 +24,9 @@ import { BrandLogo, BrandMark } from "@/components/layout/brand-logo";
 import { useAuth } from "@/contexts/auth-context";
 import { useCart } from "@/contexts/cart-context";
 import { useToast } from "@/contexts/toast-context";
+import { useStore } from "@/contexts/store-context";
+import { storeApi } from "@/lib/api/client";
 import { formatPrice } from "@/lib/format";
-import { getProductBySlug } from "@/lib/products";
 import { useWishlist } from "@/contexts/wishlist-context";
 
 // Sidebar navigation items for the account dashboard
@@ -39,93 +40,71 @@ const NAV_ITEMS = [
 
 // Quick order & services grid (10 actions) for the account dashboard
 const QUICK_SHOPPING_ACTIONS = [
-  { id: "order-food", label: "Order Food", href: "/shop", icon: IconBag },
+  { id: "shop", label: "Shop", href: "/shop", icon: IconBag },
   { id: "track-order", label: "Track Order", href: "/track-order", icon: IconTruck },
-  { id: "specials", label: "Chef's Specials", href: "/collections/featured", icon: IconGrid },
-  { id: "new-dishes", label: "New Dishes", href: "/collections/new-arrivals", icon: IconSpark },
+  { id: "specials", label: "Best Sellers", href: "/collections/featured", icon: IconGrid },
+  { id: "new-arrivals", label: "New Arrivals", href: "/collections/new-arrivals", icon: IconSpark },
   { id: "favourites", label: "Favourites", idNav: "wishlist", icon: IconHeart },
   { id: "store-credit", label: "Store Credit", idNav: "account-detail", icon: IconCreditCard },
   { id: "offers", label: "Today's Offers", href: "/collections/sale", icon: IconGift },
   { id: "delivery", label: "Delivery Info", href: "/shipping-policy", icon: IconTag },
   { id: "refund", label: "Refund & Replacement", href: "/exchange-refund", icon: IconRefresh },
-  { id: "support", label: "Call Restaurant", href: "tel:+8801786493740", icon: IconPhone },
+  { id: "support", label: "Call Store", href: "tel:", icon: IconPhone },
 ];
 
-// Favourite dishes shown as round thumbnails (images come from the menu data)
-const FAVORITES_LIST = [
-  { id: "f1", slug: "dhaka-kacchi-biryani", name: "Kacchi Biryani", type: "Mains" },
-  { id: "f2", slug: "butter-chicken", name: "Butter Chicken", type: "Mains" },
-  { id: "f3", slug: "beef-seekh-kebab", name: "Seekh Kebab", type: "Starters" },
-  { id: "f4", slug: "molten-chocolate-cake", name: "Chocolate Cake", type: "Desserts" },
-  { id: "f5", slug: "mango-lassi", name: "Mango Lassi", type: "Drinks" },
-  { id: "f6", slug: "masala-chai", name: "Masala Chai", type: "Drinks" },
-].map((fav) => ({ ...fav, image: getProductBySlug(fav.slug)?.images?.[0] }));
+/** Quick actions with the store's phone from ERP settings (Call Store hidden when none). */
+function useQuickActions() {
+  const { settings, hasPage } = useStore();
+  return QUICK_SHOPPING_ACTIONS.filter((action) => !action.href || hasPage(action.href)).flatMap((action) => {
+    if (action.id !== "support") return [action];
+    return settings.phoneHref ? [{ ...action, href: settings.phoneHref }] : [];
+  });
+}
 
-// Past orders shown on "My Orders" (demo data until orders come from the backend)
-const ORDERS = [
-  {
-    id: "ERP-10501",
-    date: "Today, 1:40 PM",
-    status: "On the way",
-    items: [
-      { slug: "dhaka-kacchi-biryani", qty: 2 },
-      { slug: "mango-lassi", qty: 2 },
-    ],
-  },
-  {
-    id: "ERP-10482",
-    date: "12 Oct 2026",
-    status: "Delivered",
-    items: [
-      { slug: "butter-chicken", qty: 1 },
-      { slug: "beef-seekh-kebab", qty: 1 },
-      { slug: "masala-chai", qty: 2 },
-    ],
-  },
-  {
-    id: "ERP-10455",
-    date: "05 Oct 2026",
-    status: "Delivered",
-    items: [
-      { slug: "house-beef-burger", qty: 2 },
-      { slug: "molten-chocolate-cake", qty: 1 },
-    ],
-  },
-];
+// Saved (wishlist) products shown as round thumbnails.
+function useFavourites() {
+  const { items } = useWishlist();
+  return items.map((item) => ({
+    id: item.productId,
+    href: `/products/${item.slug}`,
+    name: item.name,
+    image: item.image,
+  }));
+}
 
-// Offers and vouchers for the ERP17 Restaurant menu
+// Offers and vouchers for Mukto Mart accessories
 const OFFERS_DATA = [
   {
     id: "o1",
     tag: "20% OFF",
     badge: "WELCOME20",
     title: "On First Order",
-    description: "Use code WELCOME20 for an instant 20% discount on your first restaurant order.",
-    image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80",
+    description: "Use code WELCOME20 for an instant 20% discount on your first order.",
+    image: "https://images.pexels.com/photos/30047570/pexels-photo-30047570.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: "o2",
     tag: "FREE DELIVERY",
     badge: "MEMBER",
-    title: "Orders Over ৳1,500",
-    description: "Free delivery anywhere in Halishahar when your order is over ৳1,500.",
-    image: "https://images.unsplash.com/photo-1526367790999-0150786686a2?w=600&q=80",
+    title: "Orders Over ৳5,000",
+    description: "Free delivery inside Chittagong city when your order is over ৳5,000.",
+    image: "https://images.pexels.com/photos/16814788/pexels-photo-16814788.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: "o3",
     tag: "10% OFF",
     badge: "LIMITED",
-    title: "Chef's Specials",
-    description: "10% off the chef's featured mains this week — kacchi, butter chicken and more.",
-    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=80",
+    title: "Best Sellers",
+    description: "10% off best-selling accessories this week — chargers, routers and more.",
+    image: "https://images.pexels.com/photos/4097206/pexels-photo-4097206.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
   {
     id: "o4",
     tag: "BUNDLE",
     badge: "COMBO",
-    title: "Meal for Two",
-    description: "Pair a main with a starter and a drink and save on the bundle.",
-    image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80",
+    title: "Router + Mini UPS",
+    description: "Buy a router with a mini UPS and save ৳450 — internet stays on during load shedding.",
+    image: "https://images.pexels.com/photos/28348054/pexels-photo-28348054.jpeg?auto=compress&cs=tinysrgb&w=600",
   },
 ];
 
@@ -381,7 +360,11 @@ function getFirstName(name) {
 // ---------------------- Sub-components ----------------------
 
 function ProfileSection({ user }) {
+  const { updateProfile } = useAuth();
   const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [profileError, setProfileError] = useState("");
+  const [passwordNote, setPasswordNote] = useState("");
   const [changingPassword, setChangingPassword] = useState(false);
   const [passwordForm, setPasswordForm] = useState({
     current: "",
@@ -389,10 +372,26 @@ function ProfileSection({ user }) {
     confirm: "",
   });
   const [form, setForm] = useState({
-    name: user.name || "Rakib",
-    email: user.email || "rakib@example.com",
-    phone: user.phone ? `+880${user.phone}` : "+8801700000000",
+    name: user.name || "",
+    email: user.email || "",
+    phone: user.phone || "",
   });
+
+  async function saveProfile() {
+    setSaving(true);
+    setProfileError("");
+    const result = await updateProfile({
+      full_name: form.name.trim(),
+      email: form.email.trim() || null,
+      phone: form.phone.trim() || null,
+    });
+    setSaving(false);
+    if (!result.ok) {
+      setProfileError(result.error);
+      return;
+    }
+    setEditing(false);
+  }
 
   return (
     <div className="space-y-6">
@@ -437,12 +436,14 @@ function ProfileSection({ user }) {
                 className="mt-1 w-full rounded-xl border border-stone-300 px-4 py-2.5 text-sm outline-none focus:border-[#a51e22] focus:ring-1 focus:ring-[#a51e22]"
               />
             </div>
+            {profileError ? <p className="text-sm text-red-600">{profileError}</p> : null}
             <button
               type="button"
-              onClick={() => setEditing(false)}
-              className="rounded-xl bg-[#a51e22] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#7f1519]"
+              onClick={saveProfile}
+              disabled={saving}
+              className="rounded-xl bg-[#a51e22] px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#7f1519] disabled:opacity-60"
             >
-              Save Changes
+              {saving ? "Saving…" : "Save Changes"}
             </button>
           </form>
         ) : (
@@ -500,9 +501,12 @@ function ProfileSection({ user }) {
               onChange={(e) => setPasswordForm((c) => ({ ...c, next: e.target.value }))}
               className="w-full rounded-xl border border-stone-300 px-4 py-2 text-sm outline-none focus:border-[#a51e22]"
             />
+            {passwordNote ? <p className="text-sm text-stone-600">{passwordNote}</p> : null}
             <button
               type="button"
-              onClick={() => setChangingPassword(false)}
+              onClick={() =>
+                setPasswordNote("Password change isn't available online yet. Please call the store to reset it.")
+              }
               className="rounded-xl bg-[#a51e22] px-4 py-2 text-sm font-semibold text-white hover:bg-[#7f1519]"
             >
               Update Password
@@ -579,7 +583,7 @@ const INITIAL_NOTIFICATIONS = [
     type: "order",
     icon: LuBike,
     title: "Your order is on the way",
-    text: "Order #ERP-10501 left our kitchen. Your rider will call when nearby.",
+    text: "Order #MM-10501 left our store. The courier will call when nearby.",
     time: "10 min ago",
     read: false,
   },
@@ -587,8 +591,8 @@ const INITIAL_NOTIFICATIONS = [
     id: "n2",
     type: "offer",
     icon: LuTag,
-    title: "Friday special: 15% off Kacchi",
-    text: "Order Kacchi Biryani this Friday and get 15% off — dine-in or delivery.",
+    title: "This week: 15% off GaN chargers",
+    text: "Order a GaN charger this week and get 15% off — delivery nationwide.",
     time: "2 hours ago",
     read: false,
   },
@@ -597,7 +601,7 @@ const INITIAL_NOTIFICATIONS = [
     type: "reward",
     icon: LuStar,
     title: "You earned 110 points",
-    text: "Points from order #ERP-10482 were added to your ERP17 Rewards.",
+    text: "Points from order #MM-10482 were added to your Mukto Rewards.",
     time: "Yesterday",
     read: true,
   },
@@ -606,7 +610,7 @@ const INITIAL_NOTIFICATIONS = [
     type: "order",
     icon: LuCircleCheck,
     title: "Order delivered",
-    text: "Order #ERP-10482 was delivered. Enjoy your meal!",
+    text: "Order #MM-10482 was delivered. Enjoy your new gear!",
     time: "12 Oct",
     read: true,
   },
@@ -614,8 +618,8 @@ const INITIAL_NOTIFICATIONS = [
     id: "n5",
     type: "booking",
     icon: LuCalendarCheck,
-    title: "Table booking confirmed",
-    text: "Table for 4 on Saturday, 8:00 PM. We'll hold it for 15 minutes.",
+    title: "Installation visit confirmed",
+    text: "A technician will visit on Saturday, 11:00 AM to set up your Wi-Fi camera.",
     time: "10 Oct",
     read: true,
   },
@@ -633,47 +637,68 @@ const REWARD_POINTS = 1450;
 
 const REWARD_TIERS = [
   { name: "Bronze", min: 0, icon: LuMedal, perk: "1 point for every ৳10" },
-  { name: "Silver", min: 2000, icon: LuStar, perk: "1.5× points + free dessert on birthday" },
-  { name: "Gold", min: 5000, icon: LuCrown, perk: "2× points + priority table booking" },
+  { name: "Silver", min: 2000, icon: LuStar, perk: "1.5× points + free delivery on your birthday" },
+  { name: "Gold", min: 5000, icon: LuCrown, perk: "2× points + priority support" },
 ];
 
 const REDEEMABLE = [
   { id: "r1", points: 100, title: "Free Masala Chai" },
   { id: "r2", points: 500, title: "৳50 off any order" },
   { id: "r3", points: 1000, title: "Free Molten Chocolate Cake" },
-  { id: "r4", points: 2500, title: "Free Kacchi Biryani" },
+  { id: "r4", points: 2500, title: "Free USB‑C Cable" },
 ];
 
 const POINTS_HISTORY = [
-  { id: "p1", date: "12 Oct 2026", title: "Order #ERP-10482", points: +110 },
-  { id: "p2", date: "05 Oct 2026", title: "Order #ERP-10455", points: +116 },
+  { id: "p1", date: "12 Oct 2026", title: "Order #MM-10482", points: +110 },
+  { id: "p2", date: "05 Oct 2026", title: "Order #MM-10455", points: +116 },
   { id: "p3", date: "28 Sep 2026", title: "Converted to store credit", points: -500 },
   { id: "p4", date: "15 Sep 2026", title: "Birthday bonus", points: +300 },
 ];
 
-const STATUS_STYLES = {
-  "On the way": "bg-amber-50 text-amber-700",
-  Delivered: "bg-emerald-50 text-emerald-700",
+const STATUS_LABELS = {
+  submitted: "Placed",
+  payment_pending: "Awaiting payment",
+  paid: "Confirmed",
+  fulfilled: "Delivered",
+  cancelled: "Cancelled",
 };
 
-// MY ORDERS - past orders with one-tap reorder
+function formatOrderDate(value) {
+  if (!value) return "";
+  try {
+    return new Date(value).toLocaleDateString("en-BD", { day: "2-digit", month: "short", year: "numeric" });
+  } catch {
+    return "";
+  }
+}
+
+// MY ORDERS - the customer's ERP orders with one-tap reorder
 function OrdersSection() {
   const { addItem } = useCart();
   const { showToast } = useToast();
+  const { token } = useAuth();
+  const { products, settings } = useStore();
+  const [orders, setOrders] = useState(null);
+  const [error, setError] = useState("");
 
-  const orders = ORDERS.map((order) => {
-    const lines = order.items
-      .map((item) => ({ ...item, product: getProductBySlug(item.slug) }))
-      .filter((line) => line.product);
-    const total = lines.reduce(
-      (sum, line) => sum + line.product.price * line.qty,
-      0,
-    );
-    return { ...order, lines, total };
-  });
+  useEffect(() => {
+    if (!token) return undefined;
+    let alive = true;
+    storeApi("ecommerce/customer/orders", { token, params: { per_page: 30 } })
+      .then((page) => alive && setOrders(Array.isArray(page?.data) ? page.data : []))
+      .catch((e) => alive && setError(e.message));
+    return () => {
+      alive = false;
+    };
+  }, [token]);
 
   function reorder(order) {
-    order.lines.forEach(({ product, qty }) => {
+    let added = 0;
+    (order.items ?? []).forEach((item) => {
+      const product = products.find((p) => p.id === item.product_id);
+      if (!product) return;
+      const attrs = item.attributes_snapshot ?? {};
+      added += 1;
       addItem({
         productId: product.id,
         slug: product.slug,
@@ -682,85 +707,111 @@ function OrdersSection() {
         compareAtPrice: product.compareAtPrice,
         currency: product.currency,
         image: product.images?.[0],
-        size: product.sizes?.includes("M") ? "M" : product.sizes?.[0],
-        color: product.colors?.[0]?.name ?? "",
-        quantity: qty,
+        size: (product.sizeAttribute && attrs[product.sizeAttribute]) || product.sizes?.[0] || "",
+        color: (product.colorAttribute && attrs[product.colorAttribute]) || product.colors?.[0]?.name || "",
+        quantity: Number(item.quantity) || 1,
       });
     });
-    showToast(`Order #${order.id} added to your cart`);
+    showToast(
+      added > 0
+        ? `Order #${order.reference_number || ""} added to your cart`
+        : "These products are no longer sold",
+    );
   }
 
   return (
     <div className="space-y-6">
       <h2 className="text-xl font-bold text-[#a51e22]">My Orders</h2>
+      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {orders === null && !error ? (
+        <div className="h-32 animate-pulse rounded-2xl bg-stone-100" aria-hidden />
+      ) : null}
+      {orders?.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-stone-200 bg-white px-6 py-14 text-center">
+          <p className="text-base font-semibold text-stone-800">No orders yet</p>
+          <Link href="/shop" className="mt-4 inline-flex text-sm font-semibold text-[#a51e22]">
+            Browse shop →
+          </Link>
+        </div>
+      ) : null}
       <ul className="space-y-4">
-        {orders.map((order) => (
-          <li
-            key={order.id}
-            className="rounded-2xl border border-[#eee7e1] bg-white p-4 shadow-xs sm:p-5"
-          >
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <p className="text-sm font-bold text-stone-900">#{order.id}</p>
-                <p className="text-xs text-stone-500">{order.date}</p>
-              </div>
-              <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${STATUS_STYLES[order.status] ?? "bg-stone-100 text-stone-600"}`}
-              >
-                {order.status}
-              </span>
-            </div>
-
-            <ul className="mt-4 space-y-3 border-t border-stone-100 pt-4">
-              {order.lines.map(({ product, qty }) => (
-                <li key={product.slug} className="flex items-center gap-3">
-                  <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-stone-100">
-                    <Image
-                      src={product.images[0]}
-                      alt=""
-                      fill
-                      sizes="44px"
-                      className="object-cover"
-                    />
-                  </span>
-                  <span className="min-w-0 flex-1 text-sm text-stone-800">
-                    {product.name}
-                    <span className="text-stone-400"> × {qty}</span>
-                  </span>
-                  <span className="text-sm font-semibold text-stone-900">
-                    {formatPrice(product.price * qty, product.currency)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
-              <p className="text-sm text-stone-600">
-                Total{" "}
-                <span className="font-bold text-[#a51e22]">
-                  {formatPrice(order.total, "BDT")}
-                </span>
-              </p>
-              <div className="flex gap-2">
-                {order.status === "On the way" ? (
-                  <Link
-                    href="/track-order"
-                    className="rounded-full border border-[#a51e22] px-4 py-2 text-xs font-semibold text-[#a51e22]"
-                  >
-                    Track order
-                  </Link>
-                ) : null}
-                <button
-                  type="button"
-                  onClick={() => reorder(order)}
-                  className="rounded-full bg-[#a51e22] px-4 py-2 text-xs font-semibold text-white"
+        {(orders ?? []).map((order) => {
+          const status = STATUS_LABELS[order.status] ?? order.status;
+          const open = !["fulfilled", "cancelled"].includes(order.status);
+          return (
+            <li
+              key={order.id}
+              className="rounded-2xl border border-[#eee7e1] bg-white p-4 shadow-xs sm:p-5"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-sm font-bold text-stone-900">#{order.reference_number || order.id.slice(0, 8)}</p>
+                  <p className="text-xs text-stone-500">{formatOrderDate(order.created_at)}</p>
+                </div>
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                    order.status === "fulfilled"
+                      ? "bg-emerald-50 text-emerald-700"
+                      : open
+                        ? "bg-amber-50 text-amber-700"
+                        : "bg-stone-100 text-stone-600"
+                  }`}
                 >
-                  Reorder
-                </button>
+                  {status}
+                </span>
               </div>
-            </div>
-          </li>
-        ))}
+
+              <ul className="mt-4 space-y-3 border-t border-stone-100 pt-4">
+                {(order.items ?? []).map((item) => {
+                  const image = item.product_snapshot?.image;
+                  return (
+                    <li key={item.id} className="flex items-center gap-3">
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-stone-100">
+                        {image ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={image} alt="" className="h-full w-full object-cover" />
+                        ) : null}
+                      </span>
+                      <span className="min-w-0 flex-1 text-sm text-stone-800">
+                        {item.product_name}
+                        <span className="text-stone-400"> × {Number(item.quantity)}</span>
+                      </span>
+                      <span className="text-sm font-semibold text-stone-900">
+                        {formatPrice(Number(item.line_total) || 0, settings.currency)}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-4">
+                <p className="text-sm text-stone-600">
+                  Total{" "}
+                  <span className="font-bold text-[#a51e22]">
+                    {formatPrice(Number(order.grand_total) || 0, settings.currency)}
+                  </span>
+                </p>
+                <div className="flex gap-2">
+                  {open ? (
+                    <Link
+                      href={`/track-order?order=${encodeURIComponent(order.reference_number || order.id)}`}
+                      className="rounded-full border border-[#a51e22] px-4 py-2 text-xs font-semibold text-[#a51e22]"
+                    >
+                      Track order
+                    </Link>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => reorder(order)}
+                    className="rounded-full bg-[#a51e22] px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Reorder
+                  </button>
+                </div>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -783,7 +834,7 @@ function RewardsSection() {
 
       <div className="rounded-2xl bg-[#a51e22] p-5 text-white shadow-xs sm:p-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-[#f5b54a]">
-          ERP17 Rewards · {currentTier.name} Member
+          Mukto Rewards · {currentTier.name} Member
         </p>
         <p className="mt-2 text-3xl font-black">
           {REWARD_POINTS.toLocaleString()}{" "}
@@ -898,7 +949,7 @@ function RewardsSection() {
   );
 }
 
-// FAVOURITES - dishes saved with the heart button
+// FAVOURITES - products saved with the heart button
 function FavouritesSection() {
   const { items, removeItem } = useWishlist();
 
@@ -909,16 +960,16 @@ function FavouritesSection() {
         <div className="flex flex-col items-center rounded-2xl border border-dashed border-stone-200 bg-white px-6 py-14 text-center">
           <IconHeart className="h-8 w-8 text-[#a51e22]" />
           <p className="mt-3 text-base font-semibold text-stone-800">
-            No favourite dishes yet
+            No saved items yet
           </p>
           <p className="mt-1 text-sm text-stone-500">
-            Tap the heart on any dish to save it here.
+            Tap the heart on any product to save it here.
           </p>
           <Link
             href="/shop"
             className="mt-5 rounded-full bg-[#a51e22] px-5 py-2.5 text-sm font-semibold text-white"
           >
-            Browse menu
+            Browse shop
           </Link>
         </div>
       ) : (
@@ -1112,7 +1163,7 @@ function AccountDetailView({ onBack }) {
   const [showBal, setShowBal] = useState(false);
 
   const transactions = [
-    { id: "t1", date: "12 Oct 2026", title: "Paid for order #ERP-10482", amount: "- ৳ 900.00", type: "debit" },
+    { id: "t1", date: "12 Oct 2026", title: "Paid for order #MM-10482", amount: "- ৳ 900.00", type: "debit" },
     { id: "t2", date: "06 Oct 2026", title: "Refund for missing item", amount: "+ ৳ 220.00", type: "credit" },
     { id: "t3", date: "28 Sep 2026", title: "Reward points converted", amount: "+ ৳ 500.00", type: "credit" },
     { id: "t4", date: "15 Sep 2026", title: "Birthday treat bonus", amount: "+ ৳ 300.00", type: "credit" },
@@ -1172,7 +1223,7 @@ function AccountDetailView({ onBack }) {
                   <BrandMark className="h-4 w-auto text-[var(--secondary)]" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase text-stone-800">ERP17 REWARDS</p>
+                  <p className="text-xs font-bold uppercase text-stone-800">MUKTO REWARDS</p>
                   <p className="text-xs text-[#f5b54a] font-semibold">Bronze Member</p>
                 </div>
               </div>
@@ -1197,11 +1248,11 @@ function AccountDetailView({ onBack }) {
               </div>
               <div className="mt-4 flex items-center gap-3">
                 <div className="flex h-7 w-8 shrink-0 items-center justify-center rounded bg-[#f5b54a] text-[8px] font-black text-white">
-                  ERP
+                  MM
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase text-stone-800">STORE CREDIT CARD</p>
-                  <p className="text-xs text-stone-400">ID: ERP-89274</p>
+                  <p className="text-xs text-stone-400">ID: MM-89274</p>
                 </div>
               </div>
             </div>
@@ -1221,8 +1272,8 @@ function AccountDetailView({ onBack }) {
           <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#f5b54a]/30 bg-gradient-to-r from-[#a51e22] via-[#7f1519] to-[#5e1013] p-5 sm:p-6 text-white shadow-md">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-[#f5b54a]">ERP17 STORE CREDIT</p>
-                <p className="text-xs font-medium text-stone-300">ID: ERP-89274</p>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-[#f5b54a]">MUKTO STORE CREDIT</p>
+                <p className="text-xs font-medium text-stone-300">ID: MM-89274</p>
               </div>
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f5b54a]/20 text-[#f5b54a] font-bold text-sm">
                 ✦
@@ -1325,6 +1376,8 @@ function AccountDetailView({ onBack }) {
 
 // Main Dashboard Content View - with separate right column
 function MobileDashboardHome({ onNavigate }) {
+  const favourites = useFavourites();
+  const quickActions = useQuickActions();
   const [showRewards, setShowRewards] = useState(false);
   const [showCredit, setShowCredit] = useState(false);
   const [tab, setTab] = useState("quick");
@@ -1337,7 +1390,7 @@ function MobileDashboardHome({ onNavigate }) {
       toggle: () => setShowRewards((value) => !value),
       masked: "••••••",
       value: "1,450 PTS",
-      title: "ERP17 REWARDS",
+      title: "MUKTO REWARDS",
       detail: "Bronze Member",
       mark: "★",
     },
@@ -1348,14 +1401,12 @@ function MobileDashboardHome({ onNavigate }) {
       masked: "••••••",
       value: "৳ 2,500",
       title: "STORE CREDIT",
-      detail: "ERP-89274",
-      mark: "ERP",
+      detail: "MM-89274",
+      mark: "MM",
     },
   ];
 
-  const quickItems = quickOpen
-    ? QUICK_SHOPPING_ACTIONS
-    : QUICK_SHOPPING_ACTIONS.slice(0, 3);
+  const quickItems = quickOpen ? quickActions : quickActions.slice(0, 3);
 
   return (
     <div className="lg:hidden">
@@ -1493,10 +1544,10 @@ function MobileDashboardHome({ onNavigate }) {
           </div>
         ) : (
           <div className="flex gap-3 overflow-x-auto px-1 pt-5">
-            {FAVORITES_LIST.map((fav) => (
+            {favourites.map((fav) => (
               <Link
                 key={fav.id}
-                href="/shop"
+                href={fav.href}
                 className="flex w-20 shrink-0 flex-col items-center text-center"
               >
                 <span
@@ -1545,7 +1596,7 @@ function MobileDashboardHome({ onNavigate }) {
             Spend &amp; Earn! Get Rewards on Every Order.
           </p>
           <p className="mt-1 text-xs leading-relaxed text-stone-600">
-              Order from the ERP17 Restaurant menu and earn reward points on every checkout.
+              Order from Mukto Mart and earn reward points on every checkout.
           </p>
         </div>
       </div>
@@ -1619,6 +1670,8 @@ function MobileDashboardHome({ onNavigate }) {
 }
 
 function DashboardHomeView({ onNavigate, wishCount }) {
+  const favourites = useFavourites();
+  const quickActions = useQuickActions();
   // Balance visibility toggles
   const [showAccountBal, setShowAccountBal] = useState(false);
   const [showCardBal, setShowCardBal] = useState(false);
@@ -1657,7 +1710,7 @@ function DashboardHomeView({ onNavigate, wishCount }) {
                 <BrandMark className="h-4 w-auto text-[var(--secondary)]" />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold uppercase tracking-wide text-stone-800 group-hover:text-[#a51e22] transition truncate">ERP17 REWARDS</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-stone-800 group-hover:text-[#a51e22] transition truncate">MUKTO REWARDS</p>
                 <p className="text-xs text-[#f5b54a] font-semibold truncate">Bronze Member</p>
               </div>
             </div>
@@ -1686,11 +1739,11 @@ function DashboardHomeView({ onNavigate, wishCount }) {
             </div>
             <div className="mt-3 flex items-center gap-2">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#f5b54a] font-extrabold text-[8px] text-white tracking-tighter shadow-xs">
-                ERP
+                MM
               </div>
               <div className="min-w-0">
                 <p className="text-xs font-bold uppercase tracking-wide text-stone-800 group-hover:text-[#a51e22] transition truncate">STORE CREDIT</p>
-                <p className="text-xs text-stone-400 truncate">ERP-89274</p>
+                <p className="text-xs text-stone-400 truncate">MM-89274</p>
               </div>
             </div>
           </div>
@@ -1715,7 +1768,7 @@ function DashboardHomeView({ onNavigate, wishCount }) {
           <hr className="my-2.5 sm:my-3 border-stone-100" />
 
           <div className="grid grid-cols-5 gap-y-4 gap-x-1 sm:gap-y-5 sm:gap-x-4">
-            {QUICK_SHOPPING_ACTIONS.map((item) => {
+            {quickActions.map((item) => {
               const IconComponent = item.icon;
               const content = (
                 <>
@@ -1752,13 +1805,13 @@ function DashboardHomeView({ onNavigate, wishCount }) {
 
         {/* MY FAVOURITE COLLECTIONS */}
         <div className="rounded-2xl border border-[#eee7e1] bg-white p-3.5 sm:p-5 shadow-xs overflow-hidden">
-          <h3 className="text-sm sm:text-base font-semibold text-stone-800">My Favourite Dishes</h3>
+          <h3 className="text-sm sm:text-base font-semibold text-stone-800">My Saved Items</h3>
 
           <div className="mt-3 -mx-3.5 sm:-mx-5 flex items-center gap-3 overflow-x-auto px-3.5 sm:px-5 pb-2 scrollbar-none">
-            {FAVORITES_LIST.map((fav) => (
+            {favourites.map((fav) => (
               <Link
                 key={fav.id}
-                href="/shop"
+                href={fav.href}
                 className="flex w-20 sm:w-24 shrink-0 flex-col items-center text-center cursor-pointer transition hover:opacity-80"
               >
                 <div
@@ -1877,7 +1930,7 @@ function DashboardHomeView({ onNavigate, wishCount }) {
               Spend &amp; Earn! Get Rewards on Every Order.
             </h4>
             <p className="mt-1 text-xs leading-relaxed text-stone-600">
-              Order from the ERP17 Restaurant menu and earn reward points on every checkout.
+              Order from Mukto Mart and earn reward points on every checkout.
             </p>
           </div>
         </div>
@@ -1886,10 +1939,10 @@ function DashboardHomeView({ onNavigate, wishCount }) {
         <div className="flex items-center gap-3 rounded-2xl border border-amber-200/80 bg-gradient-to-r from-[#fffaf3] to-[#fdf4e8] p-3 shadow-xs">
           <div className="min-w-0 flex-1">
             <h4 className="text-xs font-bold leading-snug text-[#a51e22]">
-              Track Your Food Live!
+              Track Your Order
             </h4>
             <p className="mt-1 text-xs leading-relaxed text-stone-600">
-              See where your order is — from our kitchen to your door.
+              See where your order is — from our store to your door.
             </p>
           </div>
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xl shadow-xs">
@@ -2016,7 +2069,7 @@ export function AccountDashboard() {
                   action="/search"
                   method="get"
                   role="search"
-                  aria-label="Search dishes"
+                  aria-label="Search products"
                   initial={{ y: "-100%", opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   exit={{ y: "-100%", opacity: 0 }}
@@ -2038,7 +2091,7 @@ export function AccountDashboard() {
                     <input
                       type="search"
                       name="q"
-                      placeholder="Search dishes"
+                      placeholder="Search products"
                       autoFocus
                       className="h-11 w-full rounded-full border border-white/35 bg-white/10 px-4 pr-24 text-sm text-white outline-none placeholder:text-white/70 focus:border-white"
                     />
@@ -2058,7 +2111,7 @@ export function AccountDashboard() {
       {/* Top Header Bar */}
       <header className="sticky top-0 z-30 hidden h-16 items-center justify-between border-b border-[#eee7e1] bg-white px-8 shadow-2xs font-sans lg:flex">
         {/* Brand Logo */}
-        <Link href="/" className="flex items-center" aria-label="ERP17 Restaurant home">
+        <Link href="/" className="flex items-center" aria-label="Mukto Mart home">
           <BrandLogo
             tone="dark"
             markClassName="h-8 w-auto"
@@ -2074,7 +2127,7 @@ export function AccountDashboard() {
             className="mr-2 inline-flex items-center gap-2 rounded-full bg-[#a51e22] px-5 py-2 text-sm font-semibold text-white"
           >
             <IconBag className="h-4 w-4" />
-            Order food
+            Shop now
           </Link>
           <button
             type="button"
@@ -2261,7 +2314,7 @@ export function AccountDashboard() {
             {[
               { id: "dashboard", label: "Home", icon: IconHome },
               { id: "orders", label: "Orders", icon: IconPackage },
-              { id: "shop", label: "Menu", href: "/shop", icon: IconBag },
+              { id: "shop", label: "Shop", href: "/shop", icon: IconBag },
               { id: "wishlist", label: "Favourites", icon: IconHeart },
               { id: "signout", label: "Sign out", icon: IconLogout, signOut: true },
             ].map((item) => {

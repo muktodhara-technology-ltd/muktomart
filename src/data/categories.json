@@ -1,6 +1,34 @@
 [
-  { "id": "starters", "label": "Starters" },
-  { "id": "mains", "label": "Mains" },
-  { "id": "desserts", "label": "Desserts" },
-  { "id": "beverages", "label": "Beverages" }
+  {
+    "id": "power",
+    "label": "Power Backup"
+  },
+  {
+    "id": "mobile",
+    "label": "Mobile Accessories"
+  },
+  {
+    "id": "it",
+    "label": "Computer & IT"
+  },
+  {
+    "id": "audio",
+    "label": "Audio"
+  },
+  {
+    "id": "net",
+    "label": "Network & Security"
+  },
+  {
+    "id": "smart",
+    "label": "Smart Home & Lighting"
+  },
+  {
+    "id": "kitchen",
+    "label": "Kitchen Appliances"
+  },
+  {
+    "id": "crockery",
+    "label": "Crockery & Dining"
+  }
 ]

@@ -7,7 +7,7 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthShell imageAlt="ERP17 Restaurant dining room">
+    <AuthShell>
       <LoginPanel />
     </AuthShell>
   );

@@ -2,8 +2,8 @@ import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { CartView } from "./cart-view";
 
 export const metadata = {
-  title: "Bag",
-  description: "Review the dishes in your ERP17 Restaurant order.",
+  title: "Cart",
+  description: "Review the accessories in your Mukto Mart cart.",
 };
 
 export default function CartPage() {
@@ -12,11 +12,11 @@ export default function CartPage() {
       <Breadcrumbs
         items={[
           { href: "/", label: "Home" },
-          { href: "/cart", label: "Bag", current: true },
+          { href: "/cart", label: "Cart", current: true },
         ]}
       />
       <h1 className="mt-6 font-[family-name:var(--font-display)] text-3xl tracking-tight text-stone-900 sm:text-4xl">
-        Your bag
+        Your cart
       </h1>
       <div className="mt-10">
         <CartView />

@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { getShopEdit } from "@/data/shop-edits";
+import { loadStore } from "@/lib/api/server";
 
 function appendQueryFromSearchParams(sp) {
   const q = new URLSearchParams();
@@ -19,7 +20,8 @@ export default async function ProductsListingRedirect({ searchParams }) {
   const editParam =
     typeof raw === "string" ? raw : Array.isArray(raw) ? raw[0] : "";
   const trimmed = editParam?.trim() ?? "";
-  if (trimmed && getShopEdit(trimmed)) {
+  const { categories } = await loadStore();
+  if (trimmed && getShopEdit(trimmed, categories)) {
     redirect(`/collections/${encodeURIComponent(trimmed)}`);
   }
 

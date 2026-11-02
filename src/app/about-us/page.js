@@ -1,87 +1,66 @@
 import Link from "next/link";
 import {
-  LuChefHat,
-  LuEye,
-  LuLeaf,
+  LuBadgeCheck,
+  LuFileText,
   LuShieldCheck,
   LuStar,
+  LuWrench,
 } from "react-icons/lu";
 import { MenuDivider } from "@/components/collections/menu-collections";
 import { Container } from "@/components/layout/container";
 import { Breadcrumbs } from "@/components/ui/breadcrumbs";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
-import { getProducts } from "@/lib/products";
+import { loadStore } from "@/lib/api/server";
 
 export const metadata = {
-  title: "Our Story",
+  title: "About Us",
   description:
-    "ERP17 Restaurant is a family kitchen in Halishahar, Chittagong serving biryani, grills, desserts and drinks for dine-in and delivery since 2019.",
+    "Mukto Mart sells genuine power backup, mobile & IT, network & security and kitchen accessories with written warranty from Halishahar, Chittagong since 2019.",
 };
 
 const TIMELINE = [
   {
     year: "2019",
-    title: "A small kitchen opens",
-    text: "ERP17 Restaurant starts in Halishahar K Block with six tables and a short menu of kacchi, kebabs and chai.",
+    title: "A small shop opens",
+    text: "Mukto Mart starts in Halishahar K Block with chargers, cables and power banks.",
   },
   {
     year: "2021",
-    title: "Home delivery begins",
-    text: "Our own riders start delivering across Halishahar, with packaging that keeps gravies and crisp items apart.",
+    title: "Nationwide delivery",
+    text: "Cash-on-delivery shipping expands across Bangladesh, with a written warranty memo in every box.",
   },
   {
     year: "2023",
-    title: "A bigger dining room",
-    text: "We move next door into a 60-seat dining room with a family area and a proper tandoor.",
+    title: "Network & security",
+    text: "Routers, Wi-Fi cameras and smart locks join the range — with technicians for installation.",
   },
   {
     year: "2025",
-    title: "Order online",
-    text: "The full menu goes online — order for delivery, book a table or pick up on the way home.",
+    title: "Kitchen & online store",
+    text: "Air fryers, kettles and dinner sets arrive, and the full range goes online.",
   },
 ];
 
 const VALUES = [
   {
-    title: "Cooked Fresh",
-    icon: LuChefHat,
-    text: "Every plate is made to order — nothing is reheated. Dum, tandoor, grill and wok, done properly.",
-  },
-  {
-    title: "100% Halal",
+    title: "100% Genuine",
     icon: LuShieldCheck,
-    text: "All meat and poultry come from trusted halal suppliers we have worked with for years.",
+    text: "Original products only. If anything is proven fake, you get a full refund.",
   },
   {
-    title: "Consistent Taste",
-    icon: LuEye,
-    text: "Dishes stay on the menu and taste the same every visit — generous portions, honest spice.",
+    title: "Written Warranty",
+    icon: LuFileText,
+    text: "The warranty period is printed on your memo, so a claim is never a debate.",
   },
   {
-    title: "Less Waste",
-    icon: LuLeaf,
-    text: "We cook in batches that match the day's orders and buy for the service in front of us.",
-  },
-];
-
-const TEAM = [
-  {
-    name: "Rafiq Ahmed",
-    role: "Head Chef",
-    image:
-      "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&q=80",
+    title: "Checked Before Shipping",
+    icon: LuBadgeCheck,
+    text: "Every item is tested at our store before it is packed and sent out.",
   },
   {
-    name: "Kamal Hossain",
-    role: "Pastry Chef",
-    image:
-      "https://images.unsplash.com/photo-1583394293214-28ded15ee548?w=600&q=80",
-  },
-  {
-    name: "Tanvir Hasan",
-    role: "Restaurant Manager",
-    image:
-      "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=600&q=80",
+    title: "Setup & Support",
+    icon: LuWrench,
+    text: "Technicians install cameras, locks and routers, with 30 days of free support.",
   },
 ];
 
@@ -89,17 +68,17 @@ const REVIEWS = [
   {
     name: "Sabbir Rahman",
     area: "Halishahar H Block",
-    text: "Best kacchi in Halishahar, no question. The meat falls off the bone and the rice is never oily. We come almost every Friday with the family.",
+    text: "The mini UPS keeps our router on through every load shedding. Delivered next morning, and the warranty is written right on the memo.",
   },
   {
     name: "Farhana Akter",
     area: "Agrabad",
-    text: "Ordered for my office lunch and everything arrived hot. The butter chicken and naan were perfect, and the packaging kept the gravy separate.",
+    text: "Bought a Wi-Fi camera for my shop. The technician set it up and showed me the app — I can watch the counter from home now.",
   },
   {
     name: "Imran Chowdhury",
-    area: "Halishahar K Block",
-    text: "Clean place, friendly staff and fair prices. The molten chocolate cake is a must — my kids won't leave without it.",
+    area: "Dhaka",
+    text: "Ordered an air fryer and a dinner set as a wedding gift. Both arrived well packed in three days with cash on delivery.",
   },
 ];
 
@@ -114,12 +93,13 @@ function SectionHeading({ title, className = "" }) {
   );
 }
 
-export default function AboutUsPage() {
+export default async function AboutUsPage() {
+  const { products } = await loadStore();
   const stats = [
     { value: "2019", label: "Serving Halishahar since" },
-    { value: `${getProducts().length}+`, label: "Dishes on the menu" },
-    { value: "1,000+", label: "Happy guests every week" },
-    { value: "60", label: "Seats in our dining room" },
+    { value: `${products.length}+`, label: "Accessories in stock" },
+    { value: "1,000+", label: "Happy customers" },
+    { value: "7 day", label: "Replacement window" },
   ];
 
   return (
@@ -127,7 +107,7 @@ export default function AboutUsPage() {
       {/* Banner */}
       <section className="relative isolate overflow-hidden bg-[var(--primary)]">
         <ImageWithFallback
-          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80"
+          src="https://images.pexels.com/photos/30047570/pexels-photo-30047570.jpeg?auto=compress&cs=tinysrgb&w=1600"
           alt=""
           priority
           sizes="100vw"
@@ -139,10 +119,10 @@ export default function AboutUsPage() {
         />
         <Container className="relative py-10 text-center sm:py-14">
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
-            Our Story
+            About Us
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-white/80 sm:text-base">
-            ERP17 Restaurant · Halishahar, Chittagong · Since 2019
+            Mukto Mart · Halishahar, Chittagong · Since 2019
           </p>
         </Container>
       </section>
@@ -151,7 +131,7 @@ export default function AboutUsPage() {
         <Breadcrumbs
           items={[
             { href: "/", label: "Home" },
-            { href: "/about-us", label: "Our Story", current: true },
+            { href: "/about-us", label: "About Us", current: true },
           ]}
         />
       </Container>
@@ -161,31 +141,30 @@ export default function AboutUsPage() {
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200">
             <ImageWithFallback
-              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=80"
-              alt="Dishes from the ERP17 Restaurant kitchen"
+              src="https://images.pexels.com/photos/31145641/pexels-photo-31145641.jpeg?auto=compress&cs=tinysrgb&w=1200"
+              alt="Accessories from Mukto Mart"
               sizes="(max-width: 1024px) 100vw, 50vw"
               imageClassName="object-cover"
             />
           </div>
-        
+
         </div>
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold text-stone-900 sm:text-4xl">
-            Welcome to ERP17 Restaurant
+            Welcome to Mukto Mart
           </h2>
           <MenuDivider className="mt-4 w-fit" />
           <div className="mt-5 space-y-4 text-sm leading-relaxed text-stone-700 sm:text-base">
             <p>
-              ERP17 Restaurant started in 2019 as a small family kitchen in
-              Halishahar with one idea: cook the food we grew up eating, and cook it
-              properly. Kacchi on a slow dum, kebabs off real charcoal and chai
-              brewed the long way.
+              Mukto Mart started in 2019 as a small shop in Halishahar with
+              one idea: sell accessories people actually need — genuine
+              products, fair prices, and a warranty you can read on the memo.
             </p>
             <p>
-              Today we serve starters, mains, desserts and drinks to guests in
-              our dining room and to homes across Chittagong. The menu has grown, but
-              the kitchen still works the same way — fresh every service,
-              nothing reheated, and every plate checked before it leaves.
+              Today we stock power backup, mobile &amp; IT gear, network &amp;
+              security devices and kitchen essentials. The range has grown, but
+              we still work the same way — every item checked before it ships,
+              and help on the phone when you need it.
             </p>
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -193,13 +172,13 @@ export default function AboutUsPage() {
               href="/shop"
               className="inline-flex rounded-full bg-[var(--primary)] px-6 py-3 text-sm font-semibold text-white"
             >
-              See our menu
+              Shop accessories
             </Link>
             <Link
               href="/contact"
               className="inline-flex rounded-full border border-stone-300 bg-white px-6 py-3 text-sm font-semibold text-stone-800"
             >
-              Book a table
+              Contact us
             </Link>
           </div>
         </div>
@@ -281,40 +260,10 @@ export default function AboutUsPage() {
         </Container>
       </div>
 
-      {/* Team */}
-      <Container className="py-8 sm:py-12">
-        <SectionHeading title="Meet the Team" />
-        <ul className="mx-auto mt-10 grid max-w-4xl gap-5 sm:mt-12 sm:grid-cols-3">
-          {TEAM.map((person) => (
-            <li
-              key={person.name}
-              className="overflow-hidden rounded-2xl border border-stone-200 bg-white"
-            >
-              <div className="relative aspect-[4/5] bg-stone-200">
-                <ImageWithFallback
-                  src={person.image}
-                  alt={person.name}
-                  sizes="(max-width: 640px) 100vw, 300px"
-                  imageClassName="object-cover"
-                />
-              </div>
-              <div className="p-5 text-center">
-                <p className="text-lg font-bold text-stone-900">
-                  {person.name}
-                </p>
-                <p className="mt-0.5 text-sm font-medium text-[var(--primary)]">
-                  {person.role}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Container>
-
       {/* Reviews */}
       <div className="border-t border-stone-200">
         <Container className="py-8 sm:py-12">
-          <SectionHeading title="What Our Guests Say" />
+          <SectionHeading title="What Our Customers Say" />
           <ul className="mt-10 grid gap-4 sm:mt-12 md:grid-cols-3 md:gap-5">
             {REVIEWS.map((review) => (
               <li

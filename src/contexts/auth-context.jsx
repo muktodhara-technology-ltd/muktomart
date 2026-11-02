@@ -8,63 +8,176 @@ import {
   useMemo,
   useState,
 } from "react";
-import { validateEmailLogin } from "@/lib/demo-auth";
+import { storeApi } from "@/lib/api/client";
 
-const STORAGE_KEY = "erp17-auth";
+// ERP storefront customer session: { token, expiresAt, customer }.
+const STORAGE_KEY = "mukto-auth";
 
 const AuthContext = createContext(null);
 
+function toUser(customer) {
+  if (!customer) return null;
+  return {
+    id: customer.id,
+    clientId: customer.client_id ?? null,
+    name: customer.full_name ?? "",
+    email: customer.email ?? null,
+    phone: customer.phone ?? null,
+    defaultAddress: customer.default_address ?? null,
+  };
+}
+
+function readSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const session = JSON.parse(raw);
+    if (!session?.token) return null;
+    if (session.expiresAt && new Date(session.expiresAt) < new Date()) return null;
+    return session;
+  } catch {
+    return null;
+  }
+}
+
+function writeSession(session) {
+  try {
+    if (session) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [session, setSession] = useState(null);
   const [ready, setReady] = useState(false);
 
+  const save = useCallback((next) => {
+    writeSession(next);
+    setSession(next);
+  }, []);
+
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setUser(JSON.parse(raw));
-    } catch {
-      /* ignore */
-    }
+    const stored = readSession();
+    /* eslint-disable react-hooks/set-state-in-effect -- one-time rehydrate */
+    setSession(stored);
     setReady(true);
-  }, []);
-
-  useEffect(() => {
-    if (!ready) return;
-    if (user) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-    } else {
-      localStorage.removeItem(STORAGE_KEY);
+    /* eslint-enable react-hooks/set-state-in-effect */
+    if (!stored) {
+      writeSession(null);
+      return;
     }
-  }, [user, ready]);
+    // Refresh the profile; a revoked or expired token signs the customer out.
+    storeApi("ecommerce/customer/me", { token: stored.token })
+      .then((data) => save({ ...stored, customer: data?.customer ?? stored.customer }))
+      .catch((error) => {
+        if (error.status === 401) save(null);
+      });
+  }, [save]);
 
-  const loginWithEmail = useCallback((email, password) => {
-    const account = validateEmailLogin(email, password);
-    if (!account) return { ok: false, error: "Invalid email or password." };
-    setUser(account);
-    return { ok: true };
-  }, []);
+  const startSession = useCallback(
+    (data) => {
+      save({
+        token: data.access_token,
+        expiresAt: data.expires_at ?? null,
+        customer: data.customer,
+      });
+    },
+    [save],
+  );
 
-  const loginWithPhoneOtp = useCallback(() => {
-    return {
-      ok: false,
-      error: "Phone login is disabled. Use email: admin@gmail.com",
-    };
-  }, []);
+  const login = useCallback(
+    async (credentials) => {
+      try {
+        const data = await storeApi("ecommerce/customer/login", {
+          method: "POST",
+          body: credentials,
+        });
+        startSession(data);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, error: error.message };
+      }
+    },
+    [startSession],
+  );
+
+  const loginWithEmail = useCallback(
+    (email, password) => login({ email: email.trim(), password }),
+    [login],
+  );
+
+  const loginWithPhone = useCallback(
+    (phone, password) => login({ phone: phone.trim(), password }),
+    [login],
+  );
+
+  /** { fullName, email?, phone?, password } — email or phone is required by the API. */
+  const register = useCallback(
+    async ({ fullName, email, phone, password }) => {
+      try {
+        const data = await storeApi("ecommerce/customer/register", {
+          method: "POST",
+          body: {
+            full_name: fullName.trim(),
+            email: email?.trim() || undefined,
+            phone: phone?.trim() || undefined,
+            password,
+            password_confirmation: password,
+          },
+        });
+        startSession(data);
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, error: error.message };
+      }
+    },
+    [startSession],
+  );
 
   const logout = useCallback(() => {
-    setUser(null);
-  }, []);
+    const token = session?.token;
+    save(null);
+    if (token) {
+      storeApi("ecommerce/customer/logout", { method: "POST", body: {}, token }).catch(() => {});
+    }
+  }, [session, save]);
+
+  /** PATCH profile: { full_name?, email?, phone?, default_address? } */
+  const updateProfile = useCallback(
+    async (payload) => {
+      if (!session?.token) return { ok: false, error: "Please log in again." };
+      try {
+        const data = await storeApi("ecommerce/customer/profile", {
+          method: "PATCH",
+          body: payload,
+          token: session.token,
+        });
+        save({ ...session, customer: data?.customer ?? session.customer });
+        return { ok: true };
+      } catch (error) {
+        return { ok: false, error: error.message };
+      }
+    },
+    [session, save],
+  );
+
+  const user = useMemo(() => toUser(session?.customer), [session]);
 
   const value = useMemo(
     () => ({
       user,
+      token: session?.token ?? null,
       ready,
-      isAuthenticated: Boolean(user),
+      isAuthenticated: Boolean(session?.token),
       loginWithEmail,
-      loginWithPhoneOtp,
+      loginWithPhone,
+      register,
       logout,
+      updateProfile,
     }),
-    [user, ready, loginWithEmail, loginWithPhoneOtp, logout],
+    [user, session, ready, loginWithEmail, loginWithPhone, register, logout, updateProfile],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

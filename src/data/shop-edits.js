@@ -1,20 +1,26 @@
 /**
- * Collection edit slugs — URLs use /collections/[slug]; label + filter live here.
+ * Collection slugs — URLs use /collections/[slug].
+ * One per ERP product category (slug = category slug), plus the tag-based ones below.
  */
-export const SHOP_EDITS = {
-  "evening-silhouettes": { label: "Signature starters", category: "starters" },
-  "outer-layers": { label: "House mains", category: "mains" },
-  "everyday-tops": { label: "Sweet finishes", category: "desserts" },
-  "tailored-bottoms": { label: "Cool drinks", category: "beverages" },
+const TAG_EDITS = {
   "new-arrivals": { label: "New arrivals", tag: "new" },
-  "full-edit": { label: "The full menu" },
-  sale: { label: "Today's offers", tag: "sale" },
-  featured: { label: "Chef's specials", tag: "featured" },
+  "all-products": { label: "All products" },
+  sale: { label: "This week's offers", tag: "sale" },
+  featured: { label: "Best sellers", tag: "featured" },
 };
 
-export function getShopEdit(slug) {
+export function buildShopEdits(categories) {
+  return {
+    ...Object.fromEntries(
+      (categories ?? []).map((c) => [c.id, { label: c.title, category: c.id }]),
+    ),
+    ...TAG_EDITS,
+  };
+}
+
+export function getShopEdit(slug, categories) {
   if (!slug || typeof slug !== "string") return null;
-  return SHOP_EDITS[slug] ?? null;
+  return buildShopEdits(categories)[slug] ?? null;
 }
 
 export function buildShopEditHref(slug) {
@@ -35,11 +41,13 @@ export function parseCollectionEditSlugFromPathname(pathname) {
   }
 }
 
-/** PDP / footer: prefer /collections/[slug] when this category maps to one edit. */
+/** PDP / footer: every category has its own /collections/[slug] page. */
 export function shopHrefForCategory(categoryId) {
-  const entry = Object.entries(SHOP_EDITS).find(
-    ([, v]) => v.category === categoryId,
-  );
-  if (entry) return buildShopEditHref(entry[0]);
-  return `/shop?category=${encodeURIComponent(categoryId)}`;
+  return buildShopEditHref(categoryId);
+}
+
+/** Category page filtered to one sub-category, e.g. Power Backup → Power Banks. */
+export function subcategoryHref(categoryId, subId) {
+  const base = shopHrefForCategory(categoryId);
+  return `${base}${base.includes("?") ? "&" : "?"}sub=${encodeURIComponent(subId)}`;
 }

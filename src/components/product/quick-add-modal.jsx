@@ -7,7 +7,8 @@ import { LuMinus, LuPlus } from "react-icons/lu";
 import { useCart } from "@/contexts/cart-context";
 import { useToast } from "@/contexts/toast-context";
 import { formatPrice } from "@/lib/format";
-import { getCategoryLabel } from "@/lib/products";
+import { useStore } from "@/contexts/store-context";
+import { priceFor } from "@/lib/products";
 import { sizeOptionLabel } from "@/lib/size-chart";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 
@@ -61,6 +62,7 @@ function OptionGroup({ label, options, value, onChange, renderLabel }) {
 }
 
 export function QuickAddModal({ product, onClose }) {
+  const { getCategoryLabel } = useStore();
   const { addItem } = useCart();
   const { showToast } = useToast();
   const [mounted, setMounted] = useState(false);
@@ -96,12 +98,12 @@ export function QuickAddModal({ product, onClose }) {
   }, [requestClose]);
 
   function handleAdd() {
-    if (!size || !image) return;
+    if (sizes.length > 0 && !size) return;
     addItem({
       productId: product.id,
       slug: product.slug,
       name: product.name,
-      price: product.price,
+      price: priceFor(product, size, color),
       compareAtPrice: product.compareAtPrice,
       currency: product.currency,
       image,
@@ -202,7 +204,7 @@ export function QuickAddModal({ product, onClose }) {
 
                 {sizes.length > 1 ? (
                   <OptionGroup
-                    label="Portion"
+                    label="Variant"
                     options={sizes}
                     value={size}
                     onChange={setSize}
@@ -212,7 +214,7 @@ export function QuickAddModal({ product, onClose }) {
 
                 {preferences.length > 1 ? (
                   <OptionGroup
-                    label="Preference"
+                    label="Colour"
                     options={preferences}
                     value={color}
                     onChange={setColor}
@@ -250,12 +252,12 @@ export function QuickAddModal({ product, onClose }) {
               <button
                 type="button"
                 onClick={handleAdd}
-                disabled={!size}
+                disabled={sizes.length > 0 && !size}
                 className="flex h-12 flex-1 items-center justify-between rounded-full bg-[var(--primary)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#7f1519] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <span>Add to order</span>
                 <span>
-                  {formatPrice(product.price * quantity, product.currency)}
+                  {formatPrice(priceFor(product, size, color) * quantity, product.currency)}
                 </span>
               </button>
             </div>

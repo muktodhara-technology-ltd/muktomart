@@ -1,23 +1,26 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   LuBanknote,
+  LuBuilding2,
   LuBike,
   LuCheck,
   LuCreditCard,
   LuLock,
   LuMinus,
   LuPlus,
-  LuSmartphone,
   LuStore,
   LuTag,
 } from "react-icons/lu";
 import { useCart } from "@/contexts/cart-context";
 import { useAuth } from "@/contexts/auth-context";
 import { useCountry } from "@/contexts/country-context";
+import { useStore } from "@/contexts/store-context";
+import { storeApi } from "@/lib/api/client";
 import { formatPrice } from "@/lib/format";
+import { findVariation } from "@/lib/products";
 import { COUNTRY_CITIES } from "@/lib/country-config";
 import { sizeOptionLabel } from "@/lib/size-chart";
 import { Container } from "@/components/layout/container";
@@ -26,63 +29,66 @@ import { CheckoutAccountGate } from "@/components/checkout/checkout-account-gate
 import SuccessPopup from "@/components/checkout/success-popup";
 import { ImageWithFallback } from "@/components/ui/image-with-fallback";
 
-// Delivery zones in Chittagong (matches the Delivery Policy page).
-const BD_ZONES = [
-  { id: "halishahar", label: "Halishahar (all blocks)", fee: 40, time: "30–45 min" },
-  {
-    id: "airport",
-    label: "Agrabad, Pahartali, Patenga",
-    fee: 60,
-    time: "40–60 min",
-  },
-  { id: "chittagong", label: "Rest of Chittagong", fee: 80, time: "60–90 min" },
-];
-
-// Every country other than Bangladesh uses the international options.
-const INTERNATIONAL_SHIPPING = [
-  {
-    id: "standard-intl",
-    label: "Standard Shipping",
-    fee: 15,
-    time: "3–5 days",
-  },
-  { id: "express-intl", label: "Express Shipping", fee: 25, time: "1–2 days" },
-];
-
-const PAYMENT_METHODS = [
-  {
-    id: "cod",
+// Look of each ERP payment gateway the storefront can take. Which ones show,
+// and their names, come from ERP → Payment gateways (active ones only).
+// Stripe needs its card form, so it is not offered here yet.
+const PAYMENT_STYLES = {
+  cod: {
     label: "Cash",
-    note: "Pay the rider when your food arrives",
+    note: "Pay the courier when your order arrives",
     icon: LuBanknote,
     color: "#16a34a",
   },
-  {
-    id: "bkash",
-    label: "bKash",
-    note: "You'll get a payment request on your bKash number",
-    icon: LuSmartphone,
-    color: "#e2136e",
-  },
-  {
-    id: "nagad",
-    label: "Nagad",
-    note: "You'll get a payment request on your Nagad number",
-    icon: LuSmartphone,
-    color: "#f7941d",
-  },
-  {
-    id: "card",
-    label: "Card",
-    note: "Visa, Mastercard or Amex — secure via SSLCOMMERZ",
+  sslcommerz: {
+    label: "Card / bKash / Nagad",
+    note: "Pay online securely via SSLCOMMERZ",
     icon: LuCreditCard,
     color: "#2563eb",
   },
-];
+  bank_transfer: {
+    label: "Bank transfer",
+    note: "We'll send our bank details with your order confirmation",
+    icon: LuBuilding2,
+    color: "#0f766e",
+  },
+};
+
+/** ERP shipping charge rows → one radio option per regular / express charge. */
+function toDeliveryOptions(rows, countryCode) {
+  const forCountry = rows.filter(
+    (row) => !row.country?.code || row.country.code.toUpperCase() === countryCode,
+  );
+  return (forCountry.length > 0 ? forCountry : rows).flatMap((row) => {
+    const place = row.city?.name || row.state?.name || row.country?.name || "Delivery";
+    const days = (n) => (n ? `${n} ${Number(n) === 1 ? "day" : "days"}` : "");
+    const options = [
+      {
+        id: `${row.id}:regular`,
+        chargeId: row.id,
+        method: "regular",
+        label: place,
+        fee: Number(row.regular_charge) || 0,
+        time: days(row.number_of_days_regular),
+        cityId: row.city?.id ?? null,
+        stateId: row.state?.id ?? null,
+        countryId: row.country?.id ?? null,
+      },
+    ];
+    if (Number(row.express_charge) > 0) {
+      options.push({
+        ...options[0],
+        id: `${row.id}:express`,
+        method: "express",
+        label: `${place} · Express`,
+        fee: Number(row.express_charge),
+        time: days(row.number_of_days_express),
+      });
+    }
+    return options;
+  });
+}
 
 const CHECKOUT_STEPS = ["Cart", "Details", "Payment", "Done"];
-
-const PROMO_CODES = { WELCOME20: 0.2 };
 
 
 const inputClass =
@@ -219,16 +225,43 @@ function Toggle({ value, onChange, options }) {
 
 export default function CheckoutPage() {
   const { items, subtotal, clearCart, updateQuantity } = useCart();
-  const { user, ready: authReady, isAuthenticated, loginWithEmail } = useAuth();
+  const {
+    user,
+    token,
+    ready: authReady,
+    isAuthenticated,
+    loginWithEmail,
+    loginWithPhone,
+  } = useAuth();
   const { country, countryCode } = useCountry();
+  const { settings, products } = useStore();
   const isBangladesh = countryCode === "BD";
+
+  // Delivery charges and payment gateways are set per store in the ERP.
+  const [shippingRows, setShippingRows] = useState([]);
+  const [gateways, setGateways] = useState([]);
+  useEffect(() => {
+    let alive = true;
+    Promise.allSettled([
+      storeApi("ecommerce/checkout/shipping-options"),
+      storeApi("ecommerce/checkout/payment-gateway/options"),
+    ]).then(([shipping, payment]) => {
+      if (!alive) return;
+      setShippingRows(shipping.status === "fulfilled" && Array.isArray(shipping.value) ? shipping.value : []);
+      setGateways(payment.status === "fulfilled" && Array.isArray(payment.value) ? payment.value : []);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const [guestContact, setGuestContact] = useState("");
   const [orderType, setOrderType] = useState("delivery"); // "delivery" | "pickup"
   const [form, setForm] = useState({
     name: "",
+    email: "",
     phone: "",
-    zone: BD_ZONES[0].id,
+    zone: "",
     city: "",
     address: "",
     note: "",
@@ -236,18 +269,48 @@ export default function CheckoutPage() {
   });
   const [errors, setErrors] = useState({});
   const [promoInput, setPromoInput] = useState("");
-  const [promo, setPromo] = useState(null); // { code, rate }
+  const [promo, setPromo] = useState(null); // { code, id, percent, amount }
   const [promoError, setPromoError] = useState("");
   const [placed, setPlaced] = useState(null); // { id, total }
+  const [placing, setPlacing] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
-  const checkoutUnlocked = isAuthenticated || Boolean(guestContact);
-  const deliveryOptions = isBangladesh ? BD_ZONES : INTERNATIONAL_SHIPPING;
+  const checkoutUnlocked =
+    isAuthenticated || (settings.allowGuestCheckout && Boolean(guestContact));
+  const knownEmail =
+    user?.email || (guestContact.includes("@") ? guestContact : "");
+  const deliveryOptions = useMemo(
+    () => toDeliveryOptions(shippingRows, countryCode),
+    [shippingRows, countryCode],
+  );
   const selectedDelivery =
     deliveryOptions.find((option) => option.id === form.zone) ??
-    deliveryOptions[0];
-  const deliveryFee = orderType === "pickup" ? 0 : selectedDelivery.fee;
-  const discount = promo ? Math.round(subtotal * promo.rate) : 0;
-  const total = Math.max(0, subtotal - discount) + deliveryFee;
+    deliveryOptions[0] ??
+    null;
+  const deliveryFee =
+    orderType === "pickup" || !selectedDelivery ? 0 : selectedDelivery.fee;
+  const paymentMethods = useMemo(() => {
+    const list = gateways
+      .filter((g) => PAYMENT_STYLES[g.gateway_code])
+      .map((g) => ({
+        ...PAYMENT_STYLES[g.gateway_code],
+        id: g.gateway_code,
+        label: g.display_name || PAYMENT_STYLES[g.gateway_code].label,
+      }));
+    // Cash needs no gateway set-up, so it is always possible.
+    return list.length > 0 ? list : [{ ...PAYMENT_STYLES.cod, id: "cod" }];
+  }, [gateways]);
+  const payment = paymentMethods.some((m) => m.id === form.payment)
+    ? form.payment
+    : paymentMethods[0].id;
+  const discount = promo
+    ? Math.min(
+        subtotal,
+        promo.percent != null ? Math.round((subtotal * promo.percent) / 100) : promo.amount,
+      )
+    : 0;
+  const packingCharge = settings.packingCharge;
+  const total = Math.max(0, subtotal - discount) + deliveryFee + packingCharge;
   const itemCount = useMemo(
     () => items.reduce((sum, item) => sum + item.quantity, 0),
     [items],
@@ -271,40 +334,166 @@ export default function CheckoutPage() {
     }
   }
 
-  function applyPromo() {
-    const code = promoInput.trim().toUpperCase();
+  async function applyPromo() {
+    const code = promoInput.trim();
     if (!code) return;
-    if (PROMO_CODES[code]) {
-      setPromo({ code, rate: PROMO_CODES[code] });
+    try {
+      const data = await storeApi("ecommerce/coupon/apply", {
+        method: "POST",
+        token,
+        body: { coupon_code: code, order_total: subtotal },
+      });
+      const percentage = data.coupon?.discount_type_label === "percentage";
+      setPromo({
+        code: data.coupon?.coupon_code ?? code.toUpperCase(),
+        id: data.coupon?.id ?? null,
+        percent: percentage ? Number(data.coupon.discount_config) : null,
+        amount: Number(data.discount_amount) || 0,
+      });
       setPromoError("");
-    } else {
+    } catch (error) {
       setPromo(null);
-      setPromoError("This code isn't valid.");
+      setPromoError(error.message || "This code isn't valid.");
     }
   }
 
-  function handleSubmit(event) {
+  /** Cart lines as ERP checkout items; null when a line's product is no longer sold. */
+  function checkoutItems() {
+    const lines = items.map((line) => {
+      const product = products.find((p) => p.id === line.productId);
+      if (!product) return null;
+      const variation = findVariation(product, line.size, line.color);
+      const attributes = {};
+      if (product.sizeAttribute && line.size) attributes[product.sizeAttribute] = line.size;
+      if (product.colorAttribute && line.color) attributes[product.colorAttribute] = line.color;
+      return {
+        product_id: product.id,
+        product_name: product.name,
+        product_sku: variation?.sku || product.code || null,
+        quantity: line.quantity,
+        unit_price: line.price,
+        line_total: line.price * line.quantity,
+        variant_key: variation ? String(variation.id) : null,
+        attributes,
+        product_snapshot: { slug: product.slug, image: line.image ?? null },
+      };
+    });
+    return lines.every(Boolean) ? lines : null;
+  }
+
+  async function handleSubmit(event) {
     event.preventDefault();
+    if (placing) return;
+    setSubmitError("");
     if (!checkoutUnlocked) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     const next = {};
     if (!form.name.trim()) next.name = "Please enter your name.";
+    const email = knownEmail || form.email.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+      next.email = "Please enter a valid email for your order receipt.";
     if (form.phone.length < 8)
       next.phone = "Please enter a valid phone number.";
     if (orderType === "delivery") {
       if (!form.address.trim())
         next.address = "Please enter your delivery address.";
       if (!isBangladesh && !form.city) next.city = "Please choose your city.";
+      if (!selectedDelivery) next.address = next.address || "Delivery isn't set up for this area yet. Please call us.";
     }
     setErrors(next);
     if (Object.keys(next).length > 0) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
-    setPlaced({ id: `ERP-${Date.now().toString().slice(-5)}`, total });
-    clearCart();
+
+
+    const lines = checkoutItems();
+    if (!lines) {
+      setSubmitError("Some items in your order are no longer sold. Remove them and try again.");
+      return;
+    }
+
+    // The ERP matches Bangladeshi numbers in their local 01XXXXXXXXX form.
+    const phone = isBangladesh
+      ? `0${form.phone.replace(/^0+/, "")}`
+      : `+${String(country.dialCode).replace(/^\+/, "")}${form.phone}`;
+    const delivery = orderType === "delivery" ? selectedDelivery : null;
+
+    setPlacing(true);
+    try {
+      const checkout = await storeApi("ecommerce/checkout", {
+        method: "POST",
+        token,
+        body: {
+          contact: { name: form.name.trim(), email, phone },
+          delivery_address:
+            orderType === "delivery"
+              ? {
+                  line1: form.address.trim(),
+                  city: form.city || delivery?.label || null,
+                  city_id: delivery?.cityId ?? null,
+                  state_id: delivery?.stateId ?? null,
+                  country: country.label,
+                  country_id: delivery?.countryId ?? null,
+                }
+              : { line1: "Store pickup", country: country.label },
+          billing_same_as_delivery: true,
+          items: lines,
+          subtotal,
+          discount_total: discount,
+          shipping_charge: deliveryFee,
+          packing_charge: packingCharge,
+          packing_applied: packingCharge > 0,
+          grand_total: total,
+          coupon: promo ? { code: promo.code, id: promo.id, discount_amount: discount } : null,
+          shipping: {
+            method: delivery ? delivery.method : "pickup",
+            label: delivery ? delivery.label : "Store pickup",
+            ecommerce_shipping_charge_id: delivery?.chargeId ?? null,
+          },
+          payment_method: payment,
+          currency_id: settings.currencyId,
+          customer_notes: form.note.trim() || null,
+          status: "submitted",
+        },
+      });
+      const reference = checkout?.reference_number || checkout?.id;
+
+      if (payment === "sslcommerz" && checkout?.id) {
+        const back = (status) =>
+          `${window.location.origin}/checkout/payment?status=${status}&order=${encodeURIComponent(reference)}`;
+        try {
+          const started = await storeApi("ecommerce/checkout/payment-gateway/apply", {
+            method: "POST",
+            token,
+            body: {
+              checkout_id: checkout.id,
+              payment_gateway_code: "sslcommerz",
+              success_url: back("success"),
+              fail_url: back("fail"),
+              cancel_url: back("cancel"),
+            },
+          });
+          const payUrl = started?.GatewayPageURL ?? started?.payment?.GatewayPageURL;
+          if (payUrl) {
+            clearCart();
+            window.location.assign(payUrl);
+            return;
+          }
+        } catch {
+          // The order is saved; fall through and show it, payment can be made later.
+        }
+      }
+
+      setPlaced({ id: reference, total: Number(checkout?.grand_total ?? total) });
+      clearCart();
+    } catch (error) {
+      setSubmitError(error.message || "Could not place your order. Please try again.");
+    } finally {
+      setPlacing(false);
+    }
   }
 
   if (placed) {
@@ -326,13 +515,13 @@ export default function CheckoutPage() {
             Your order is empty
           </h1>
           <p className="mt-2 text-base text-stone-500">
-            Add a few dishes from the menu to start checkout.
+            Add a few accessories to start checkout.
           </p>
           <Link
             href="/shop"
             className="mt-6 rounded-full bg-[var(--primary)] px-7 py-3 text-base font-semibold text-white"
           >
-            Browse menu
+            Browse shop
           </Link>
         </Container>
       </div>
@@ -362,7 +551,7 @@ export default function CheckoutPage() {
             Almost there!
           </h1>
           <p className="mt-2 text-base text-white/80">
-            A few details and your food goes straight to the kitchen.
+            A few details and we pack your order for delivery.
           </p>
           <ol className="mt-7 flex max-w-xl items-center">
             {CHECKOUT_STEPS.map((step, i) => {
@@ -426,6 +615,8 @@ export default function CheckoutPage() {
                 user={user}
                 isAuthenticated={isAuthenticated}
                 loginWithEmail={loginWithEmail}
+                loginWithPhone={loginWithPhone}
+                allowGuest={settings.allowGuestCheckout}
                 guestContact={guestContact}
                 onGuest={continueAsGuest}
                 onChangeGuest={() => setGuestContact("")}
@@ -456,6 +647,18 @@ export default function CheckoutPage() {
                     className={`${inputClass} ${errors.name ? "border-red-400" : "border-stone-200"}`}
                   />
                 </Field>
+                {!knownEmail ? (
+                  <Field label="Email" error={errors.email} className="sm:col-span-2">
+                    <input
+                      type="email"
+                      value={form.email}
+                      onChange={set("email")}
+                      placeholder="you@example.com"
+                      autoComplete="email"
+                      className={`${inputClass} ${errors.email ? "border-red-400" : "border-stone-200"}`}
+                    />
+                  </Field>
+                ) : null}
                 <Field label="Phone number" error={errors.phone}>
                   <div
                     className={`mt-1.5 flex items-center overflow-hidden rounded-xl border bg-white focus-within:border-[var(--primary)] focus-within:ring-2 focus-within:ring-[var(--primary)]/15 ${
@@ -479,58 +682,42 @@ export default function CheckoutPage() {
 
               {orderType === "delivery" ? (
                 <div className="mt-6 space-y-5">
-                  {isBangladesh ? (
+                  {!isBangladesh ? (
+                    <Field label="City" error={errors.city}>
+                      <select
+                        value={form.city}
+                        onChange={set("city")}
+                        className={`${inputClass} ${errors.city ? "border-red-400" : "border-stone-200"}`}
+                      >
+                        <option value="">Select city</option>
+                        {(COUNTRY_CITIES[countryCode] ?? []).map((city) => (
+                          <option key={city}>{city}</option>
+                        ))}
+                      </select>
+                    </Field>
+                  ) : null}
+                  {deliveryOptions.length > 0 ? (
                     <div>
                       <p className="mb-2 text-sm font-semibold text-stone-700">
                         Delivery area
                       </p>
                       <RadioGroup>
-                        {BD_ZONES.map((zone) => (
-                          <RadioRow
-                            key={zone.id}
-                            name="zone"
-                            checked={form.zone === zone.id}
-                            onChange={() =>
-                              setForm((prev) => ({ ...prev, zone: zone.id }))
-                            }
-                            title={zone.label}
-                            note={`Usually ${zone.time}`}
-                            aside={formatPrice(zone.fee)}
-                          />
-                        ))}
-                      </RadioGroup>
-                    </div>
-                  ) : (
-                    <>
-                      <Field label="City" error={errors.city}>
-                        <select
-                          value={form.city}
-                          onChange={set("city")}
-                          className={`${inputClass} ${errors.city ? "border-red-400" : "border-stone-200"}`}
-                        >
-                          <option value="">Select city</option>
-                          {(COUNTRY_CITIES[countryCode] ?? []).map((city) => (
-                            <option key={city}>{city}</option>
-                          ))}
-                        </select>
-                      </Field>
-                      <RadioGroup>
-                        {INTERNATIONAL_SHIPPING.map((option) => (
+                        {deliveryOptions.map((option) => (
                           <RadioRow
                             key={option.id}
                             name="zone"
-                            checked={selectedDelivery.id === option.id}
+                            checked={selectedDelivery?.id === option.id}
                             onChange={() =>
                               setForm((prev) => ({ ...prev, zone: option.id }))
                             }
                             title={option.label}
-                            note={option.time}
-                            aside={formatPrice(option.fee)}
+                            note={option.time ? `Usually ${option.time}` : null}
+                            aside={formatPrice(option.fee, settings.currency)}
                           />
                         ))}
                       </RadioGroup>
-                    </>
-                  )}
+                    </div>
+                  ) : null}
                   <Field label="Full address" error={errors.address}>
                     <input
                       value={form.address}
@@ -549,23 +736,27 @@ export default function CheckoutPage() {
                   />
                   <span>
                     <span className="font-semibold text-stone-900">
-                      Pick up from ERP17 Restaurant
+                      Pick up from {settings.storeName} store
                     </span>
-                    <br />
-                    House #1/A, Road #6, K Block, Halishahar · ready in 20–25 min
+                    {settings.addressLines.length > 0 ? (
+                      <>
+                        <br />
+                        {settings.addressLines.join(", ")}
+                      </>
+                    ) : null}
                   </span>
                 </p>
               )}
 
               <Field
-                label="Note for the kitchen or rider"
+                label="Note for delivery"
                 optional
                 className="mt-5"
               >
                 <input
                   value={form.note}
                   onChange={set("note")}
-                  placeholder="e.g. less spicy, call on arrival"
+                  placeholder="e.g. call before delivery, gift wrap"
                   className={`${inputClass} border-stone-200`}
                 />
               </Field>
@@ -585,11 +776,11 @@ export default function CheckoutPage() {
               </h2>
               <div className="mt-4">
                 <RadioGroup>
-                  {PAYMENT_METHODS.map((method) => (
+                  {paymentMethods.map((method) => (
                     <RadioRow
                       key={method.id}
                       name="payment"
-                      checked={form.payment === method.id}
+                      checked={payment === method.id}
                       onChange={() =>
                         setForm((prev) => ({ ...prev, payment: method.id }))
                       }
@@ -604,7 +795,7 @@ export default function CheckoutPage() {
                       }
                       note={
                         method.id === "cod" && orderType === "pickup"
-                          ? "Pay when you collect your food"
+                          ? "Pay when you collect your order"
                           : method.note
                       }
                     />
@@ -707,7 +898,8 @@ export default function CheckoutPage() {
             ) : null}
             {promo ? (
               <p className="mt-2 text-sm font-medium text-emerald-700">
-                {promo.code} applied — {Math.round(promo.rate * 100)}% off
+                {promo.code} applied —{" "}
+                {promo.percent != null ? `${promo.percent}% off` : `${formatPrice(discount)} off`}
               </p>
             ) : null}
 
@@ -734,6 +926,14 @@ export default function CheckoutPage() {
                   {deliveryFee === 0 ? "Free" : formatPrice(deliveryFee)}
                 </dd>
               </div>
+              {packingCharge > 0 ? (
+                <div className="flex justify-between">
+                  <dt className="text-stone-600">Packing</dt>
+                  <dd className="font-semibold text-stone-900">
+                    {formatPrice(packingCharge)}
+                  </dd>
+                </div>
+              ) : null}
               <div className="flex items-baseline justify-between border-t border-stone-200 pt-4">
                 <dt className="text-lg font-bold text-stone-900">Total</dt>
                 <dd className="text-2xl font-bold text-[var(--primary)]">
@@ -742,11 +942,17 @@ export default function CheckoutPage() {
               </div>
             </dl>
 
+            {submitError ? (
+              <p className="mt-6 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+                {submitError}
+              </p>
+            ) : null}
             <button
               type="submit"
-              className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-[var(--primary)] text-base font-bold text-white shadow-[0_12px_28px_-10px_rgba(165,30,34,0.7)] transition-transform active:scale-[0.99]"
+              disabled={placing}
+              className="mt-6 flex h-14 w-full items-center justify-center rounded-2xl bg-[var(--primary)] text-base font-bold text-white shadow-[0_12px_28px_-10px_rgba(165,30,34,0.7)] transition-transform active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
             >
-              Place order · {formatPrice(total)}
+              {placing ? "Placing order…" : `Place order · ${formatPrice(total)}`}
             </button>
             <p className="mt-3 flex items-center justify-center gap-1.5 text-sm text-stone-500">
               <LuLock className="h-3.5 w-3.5" aria-hidden />

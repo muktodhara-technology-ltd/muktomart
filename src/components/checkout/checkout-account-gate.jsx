@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { DEMO_USER } from "@/lib/demo-auth";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -25,6 +24,8 @@ export function CheckoutAccountGate({
   user,
   isAuthenticated,
   loginWithEmail,
+  loginWithPhone,
+  allowGuest = true,
   guestContact,
   onGuest,
   onChangeGuest,
@@ -33,6 +34,7 @@ export function CheckoutAccountGate({
   const [password, setPassword] = useState("");
   const [askPassword, setAskPassword] = useState(false);
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
   if (!authReady) {
     return (
@@ -75,46 +77,33 @@ export function CheckoutAccountGate({
     );
   }
 
-  function handleNext() {
+  async function handleNext() {
     const value = identifier.trim();
     if (!value) {
       setError("Please enter phone or email.");
       return;
     }
-
-    if (value.includes("@")) {
-      if (!isEmail(value)) {
-        setError("Enter a valid email address.");
-        setAskPassword(false);
-        return;
-      }
-      if (value.toLowerCase() === DEMO_USER.email.toLowerCase()) {
-        if (!askPassword) {
-          setAskPassword(true);
-          setError("");
-          return;
-        }
-        const result = loginWithEmail(value, password);
-        if (!result.ok) {
-          setError(result.error || "Invalid email or password.");
-          return;
-        }
-        setError("");
-        return;
-      }
+    const email = value.includes("@");
+    if (email ? !isEmail(value) : !isPhone(value)) {
       setAskPassword(false);
-      setError("No account found. Create an account or checkout as guest.");
+      setError("Enter a valid phone number or email.");
       return;
     }
-
-    if (isPhone(value)) {
-      setAskPassword(false);
-      setError("Phone sign-in isn't available. Checkout as guest, or use email.");
+    if (!askPassword) {
+      setAskPassword(true);
+      setError("");
       return;
     }
-
-    setAskPassword(false);
-    setError("Enter a valid phone number or email.");
+    if (!password) {
+      setError("Please enter your password.");
+      return;
+    }
+    setSubmitting(true);
+    const result = email
+      ? await loginWithEmail(value, password)
+      : await loginWithPhone(phoneDigits(value), password);
+    setSubmitting(false);
+    setError(result.ok ? "" : result.error || "Invalid email, phone or password.");
   }
 
   function handleGuest() {
@@ -187,9 +176,10 @@ export function CheckoutAccountGate({
         <button
           type="button"
           onClick={handleNext}
-          className="inline-flex items-center justify-center rounded-xl bg-[var(--primary)] px-3 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90"
+          disabled={submitting}
+          className="inline-flex items-center justify-center rounded-xl bg-[var(--primary)] px-3 py-3 text-base font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          Next
+          {submitting ? "Signing in…" : askPassword ? "Sign in" : "Next"}
         </button>
       </div>
 
@@ -210,17 +200,21 @@ export function CheckoutAccountGate({
         Google
       </button>
 
-      <p className="my-3 text-center text-[11px] tracking-[0.16em] text-stone-400">
-        OR
-      </p>
+      {allowGuest ? (
+        <>
+          <p className="my-3 text-center text-[11px] tracking-[0.16em] text-stone-400">
+            OR
+          </p>
 
-      <button
-        type="button"
-        onClick={handleGuest}
-        className="flex w-full items-center justify-center rounded-xl border border-stone-300 bg-white px-3 py-3 text-base text-stone-800 transition-colors hover:border-stone-400"
-      >
-        Checkout as guest
-      </button>
+          <button
+            type="button"
+            onClick={handleGuest}
+            className="flex w-full items-center justify-center rounded-xl border border-stone-300 bg-white px-3 py-3 text-base text-stone-800 transition-colors hover:border-stone-400"
+          >
+            Checkout as guest
+          </button>
+        </>
+      ) : null}
     </section>
   );
 }

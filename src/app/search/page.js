@@ -2,27 +2,30 @@ import Link from "next/link";
 import { LuSearch, LuSearchX } from "react-icons/lu";
 import { Container } from "@/components/layout/container";
 import { ProductCard } from "@/components/product/product-card";
-import { getCategoryLabel, getProducts } from "@/lib/products";
+import { loadStore } from "@/lib/api/server";
+import { getCategoryLabel } from "@/lib/products";
 
 export async function generateMetadata({ searchParams }) {
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim() : "";
   return {
     title: query ? `Search: ${query}` : "Search",
-    description: "Search the ERP17 Restaurant menu.",
+    description: "Search products.",
   };
 }
 
-/** Every word of the query must appear in the dish name, description or category. */
-function searchProducts(query) {
+/** Every word of the query must appear in the product name, description or category. */
+function searchProducts(query, { products, categories }) {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (words.length === 0) return [];
-  return getProducts().filter((product) => {
+  return products.filter((product) => {
     const haystack = [
       product.name,
+      product.code,
       product.description,
       product.category,
-      getCategoryLabel(product.category),
+      getCategoryLabel(categories, product.category),
+      product.categoryName,
     ]
       .join(" ")
       .toLowerCase();
@@ -30,12 +33,13 @@ function searchProducts(query) {
   });
 }
 
-const SUGGESTIONS = ["Biryani", "Chicken", "Kebab", "Burger", "Dessert", "Lassi"];
-
 export default async function SearchPage({ searchParams }) {
   const { q } = await searchParams;
   const query = typeof q === "string" ? q.trim() : "";
-  const results = searchProducts(query);
+  const store = await loadStore();
+  const results = searchProducts(query, store);
+  // Suggest the store's own categories instead of fixed words.
+  const suggestions = store.categories.slice(0, 6).map((c) => c.title);
 
   return (
     <div className="bg-[var(--surface)]">
@@ -53,7 +57,7 @@ export default async function SearchPage({ searchParams }) {
             Search
           </p>
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-semibold text-white sm:text-5xl">
-            {query ? `Results for “${query}”` : "Search the menu"}
+            {query ? `Results for “${query}”` : "Search accessories"}
           </h1>
           <form
             action="/search"
@@ -69,8 +73,8 @@ export default async function SearchPage({ searchParams }) {
               type="search"
               name="q"
               defaultValue={query}
-              placeholder="Search dishes, drinks…"
-              aria-label="Search dishes"
+              placeholder="Mini UPS, charger, router…"
+              aria-label="Search accessories"
               className="h-14 w-full rounded-full bg-white pl-14 pr-32 text-lg text-stone-900 outline-none placeholder:text-stone-400 focus:ring-4 focus:ring-white/30"
             />
             <button
@@ -87,9 +91,9 @@ export default async function SearchPage({ searchParams }) {
         {query && results.length > 0 ? (
           <>
             <p className="mb-6 text-base text-stone-600">
-              {results.length} {results.length === 1 ? "dish" : "dishes"} found
+              {results.length} {results.length === 1 ? "item" : "items"} found
             </p>
-            <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            <ul className="grid grid-cols-2 gap-2.5 sm:gap-[18px] md:grid-cols-3 xl:grid-cols-4">
               {results.map((product) => (
                 <li key={product.id}>
                   <ProductCard product={product} />
@@ -107,15 +111,15 @@ export default async function SearchPage({ searchParams }) {
               )}
             </span>
             <h2 className="mt-6 text-2xl font-bold text-stone-900">
-              {query ? "No dishes found" : "What are you craving?"}
+              {query ? "No products found" : "What are you looking for?"}
             </h2>
             <p className="mt-2 text-base text-stone-500">
               {query
                 ? "Try another word, or pick one of these:"
-                : "Type a dish name above, or try one of these:"}
+                : "Type a product name above, or try one of these:"}
             </p>
             <div className="mt-5 flex flex-wrap justify-center gap-2">
-              {SUGGESTIONS.map((word) => (
+              {suggestions.map((word) => (
                 <Link
                   key={word}
                   href={`/search?q=${encodeURIComponent(word)}`}
@@ -129,7 +133,7 @@ export default async function SearchPage({ searchParams }) {
               href="/shop"
               className="mt-8 text-base font-semibold text-[var(--primary)]"
             >
-              Or browse the full menu →
+              Or browse the full shop →
             </Link>
           </div>
         )}
