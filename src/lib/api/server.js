@@ -2,6 +2,7 @@ import { apiBaseUrl, storeDomain } from "./config";
 import {
   buildCategoryIndex,
   mapCategories,
+  mapMenu,
   mapProduct,
   mapSettings,
   mapSlides,
@@ -38,13 +39,15 @@ let inflight = null;
 
 async function buildStore() {
   const origin = apiBaseUrl();
-  const [[landing, categoryTree, productList], sitePages] = await Promise.all([
+  const [[landing, categoryTree, productList], sitePages, footerMenus] = await Promise.all([
     Promise.allSettled([
       storeGet("ecommerce/landing"),
       storeGet("ecommerce/product-categories"),
       storeGet("ecommerce/products"),
     ]),
     Promise.all(SITE_PAGE_SLUGS.map((slug) => loadCustomPage(slug))),
+    // Optional: a missing footer menu just falls back to the built-in links
+    storeGet("ecommerce/footer-menus").catch(() => null),
   ]);
 
   const failed = [landing, categoryTree, productList].find((r) => r.status === "rejected");
@@ -75,6 +78,8 @@ async function buildStore() {
       categories,
       products,
       slides: mapSlides(landingData?.hero_sliders, origin),
+      // ERP → Ecommerce → Menus → Footer (empty = the footer's built-in links)
+      footerMenu: mapMenu(footerMenus?.footer_menus?.[0]?.items, storeDomain()),
       // Paths of the info pages that exist, e.g. ["/faqs", "/privacy-policy"].
       pages: SITE_PAGE_SLUGS.filter((_, i) => sitePages[i]).map((slug) => `/${slug}`),
       // Question / answer pairs from the FAQs page's FAQ blocks (home page preview).

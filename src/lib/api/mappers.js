@@ -214,3 +214,35 @@ export function mapSlides(sliders, origin) {
     }))
     .filter((slide) => slide.image);
 }
+
+/**
+ * ERP menu items ({ name, url, sub_menu }) → { label, href, external, children }.
+ * Links to this store's own domain become site paths so they open in the same tab.
+ */
+export function mapMenu(items, domain = "") {
+  if (!Array.isArray(items)) return [];
+  const host = String(domain).replace(/^www\./i, "").toLowerCase();
+  return items
+    .map((item) => {
+      const label = String(item?.name || "").trim();
+      let href = String(item?.url || "").trim();
+      if (!label) return null;
+      let external = false;
+      if (/^https?:\/\//i.test(href)) {
+        try {
+          const u = new URL(href);
+          const h = u.hostname.replace(/^www\./i, "").toLowerCase();
+          if (host && h === host) href = `${u.pathname}${u.search}${u.hash}` || "/";
+          else external = true;
+        } catch {
+          external = true;
+        }
+      } else if (/^(mailto|tel):/i.test(href)) {
+        external = true;
+      } else if (href && !href.startsWith("/")) {
+        href = `/${href}`;
+      }
+      return { label, href: href || null, external, children: mapMenu(item?.sub_menu, domain) };
+    })
+    .filter(Boolean);
+}

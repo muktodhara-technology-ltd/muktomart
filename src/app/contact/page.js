@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LuClock, LuMail, LuMapPin, LuPhone } from "react-icons/lu";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Container } from "@/components/layout/container";
+import { SocialIcons, socialLinks } from "@/components/layout/social-icons";
 import { loadStore } from "@/lib/api/server";
 
 export const metadata = {
@@ -38,20 +39,6 @@ function contactInfo(settings) {
   ].filter(Boolean);
 }
 
-const SOCIAL = [
-  {
-    label: "Facebook",
-    path: "M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06C2 17.08 5.66 21.21 10.44 22v-7.04H7.9v-2.9h2.54V9.86c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.87h2.78l-.44 2.9h-2.34V22C18.34 21.21 22 17.08 22 12.06Z",
-  },
-  {
-    label: "Instagram",
-    path: "M12 2.2c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.21 8.8 2.2 12 2.2Zm0 4.66a5.14 5.14 0 1 0 0 10.28 5.14 5.14 0 0 0 0-10.28Zm0 8.48a3.34 3.34 0 1 1 0-6.68 3.34 3.34 0 0 1 0 6.68Zm5.34-9.89a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z",
-  },
-  {
-    label: "YouTube",
-    path: "M21.6 7.2a2.4 2.4 0 0 0-1.68-1.7C18.2 5 12 5 12 5s-6.2 0-7.92.5A2.4 2.4 0 0 0 2.4 7.2 25.1 25.1 0 0 0 2 12a25.1 25.1 0 0 0 .4 4.8 2.4 2.4 0 0 0 1.68 1.7C5.8 19 12 19 12 19s6.2 0 7.92-.5a2.4 2.4 0 0 0 1.68-1.7A25.1 25.1 0 0 0 22 12a25.1 25.1 0 0 0-.4-4.8ZM10 15.2V8.8L15.2 12 10 15.2Z",
-  },
-];
 
 export default async function ContactPage() {
   const { settings } = await loadStore();
@@ -119,23 +106,18 @@ export default async function ContactPage() {
               ))}
             </ul>
 
-            <div className="mt-10 border-t border-white/15 pt-6 lg:mt-auto">
-              <p className="text-sm font-semibold text-white/70">Follow us</p>
-              <div className="mt-3 flex gap-3">
-                {SOCIAL.map((social) => (
-                  <a
-                    key={social.label}
-                    href="#"
-                    aria-label={social.label}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white hover:border-[var(--secondary)] hover:text-[var(--secondary)]"
-                  >
-                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-                      <path d={social.path} />
-                    </svg>
-                  </a>
-                ))}
+            {/* ERP → Ecommerce settings → Social media; hidden when none are set */}
+            {socialLinks(settings.social).length ? (
+              <div className="mt-10 border-t border-white/15 pt-6 lg:mt-auto">
+                <p className="text-sm font-semibold text-white/70">Follow us</p>
+                <SocialIcons
+                  social={settings.social}
+                  size={16}
+                  className="mt-3 flex gap-3"
+                  linkClassName="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 text-white hover:border-[var(--secondary)] hover:text-[var(--secondary)]"
+                />
               </div>
-            </div>
+            ) : null}
           </div>
 
           {/* Form */}

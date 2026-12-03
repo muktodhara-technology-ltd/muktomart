@@ -6,13 +6,16 @@ import {
   EXPLORE_LINKS,
   LEGAL_LINKS,
   OPENING_HOURS,
-  SOCIAL_LINKS,
 } from "@/data/site-info";
+import { SocialIcons } from "./social-icons";
 import "./store-chrome.css";
 
 /** Dark footer + floating call button. */
 export function StoreFooter() {
-  const { settings, hasPage } = useStore();
+  const { settings, hasPage, footerMenu } = useStore();
+  // ERP footer menu when one is set (sub-items listed under their parent), else the built-in links
+  const erpLinks = (footerMenu ?? []).flatMap((item) => [item, ...(item.children ?? [])]).filter((item) => item.href);
+  const exploreLinks = erpLinks.length ? erpLinks : EXPLORE_LINKS.filter((item) => hasPage(item.href));
   return (
     <>
       <footer className="mm-footer erp17-footer-mobile-extend">
@@ -22,15 +25,8 @@ export function StoreFooter() {
             <p>
               Genuine accessories for home, office and kitchen — power backup, IT gear, network &amp; security, plus kitchen essentials with written warranty.
             </p>
-            <div className="pay social">
-              {SOCIAL_LINKS.map((s) => (
-                <a key={s.label} href="#" aria-label={s.label} title={s.label}>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d={s.path} />
-                  </svg>
-                </a>
-              ))}
-            </div>
+            {/* ERP → Ecommerce settings → Social media; hidden when none are set */}
+            <SocialIcons social={settings.social} className="pay social" />
           </div>
           <div>
             <b className="h">Store Hours</b>
@@ -40,7 +36,7 @@ export function StoreFooter() {
           </div>
           <div>
             <b className="h">Explore</b>
-            {EXPLORE_LINKS.filter((item) => hasPage(item.href)).map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
+            {exploreLinks.map((item, i) => <MenuLink key={`${item.href}-${i}`} item={item} />)}
           </div>
           <div>
             <b className="h">Visit Us</b>
@@ -77,4 +73,12 @@ export function StoreFooter() {
       ) : null}
     </>
   );
+}
+
+/** Footer link: site paths use client routing; other sites open in a new tab. */
+function MenuLink({ item }) {
+  if (item.external) {
+    return <a href={item.href} target={/^https?:/i.test(item.href) ? "_blank" : undefined} rel="noopener noreferrer">{item.label}</a>;
+  }
+  return <Link href={item.href}>{item.label}</Link>;
 }
